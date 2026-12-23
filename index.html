@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Da strappare</title>
+<meta name="claude:search" content="Un pensierino di Natale interattivo e illustrato per i colleghi. Si strappa la carta che copre lo schermo e sotto ci sono sei piccoli giochi da scegliere: panettoni da impilare, pacchi da seguire, una palla di neve, un vetro ghiacciato, un test sugli addobbi e una tombola con smorfie da ufficio. Alla fine un biglietto personale.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Da strappare"><meta property="og:description" content="Togli il silenzioso prima di aprire."><meta property="og:type" content="website"><meta property="og:url" content="https://manuelbrighenti.github.io/natale-2026/"><meta property="og:image" content="https://manuelbrighenti.github.io/natale-2026/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<style>
+@font-face{font-family:Limelight;src:url(fonts/limelight.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Josefin Sans";src:url(fonts/josefin-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
+:root{color-scheme:light;--liq:#14402f;--bg:#f5c23e;--red:#c3272f;--paper:#fff3d6;--wine:#6a0d2e;--gold:#f5c23e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:#14402f;color:var(--wine);font:400 20px/1.35 "Josefin Sans",Futura,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+section{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+[hidden]{display:none!important}
+h2{font-family:Limelight,"Josefin Sans",serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;font-size:clamp(30px,min(9vw,6.6svh),54px)}
+p{margin:0;text-wrap:pretty}
+button,.go{font:600 19px/1 "Josefin Sans",Futura,sans-serif;color:inherit;cursor:pointer}
+.go{display:inline-block;min-height:50px;padding:17px 26px 13px;border:0;border-radius:99px;background:var(--wine);color:var(--paper);text-decoration:none}
+.txt{background:none;border:0;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-weight:400;padding:4px 10px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#mute{position:fixed;right:12px;bottom:12px;z-index:19;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:#6a0d2e;display:grid;place-items:center}
+#mute svg{width:21px}#mute .x{display:none}#mute[aria-pressed=true] .x{display:inline}#mute[aria-pressed=true] .w{display:none}
+</style>
+</head>
+<body>
+<style>
+#vol{position:fixed;inset:0;z-index:20;background:var(--liq);color:var(--bg);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;transition:transform .7s cubic-bezier(.7,0,.3,1)}
+#vol.gone{transform:translateY(-100%)}
+#vol svg{width:min(62vw,250px,34svh);overflow:visible;margin-bottom:26px}
+#vol h2{font-size:clamp(34px,9.5vw,54px);max-width:9em}
+#vol p{margin:.7em 0 1.5em;max-width:18em;font-size:21px;line-height:1.35}
+#vol .go{background:var(--bg);color:var(--liq)}
+#ph{transform-origin:120px 130px;animation:ring 2.6s ease-in-out infinite}
+@keyframes ring{0%,52%,100%{transform:none}56%,64%,72%,80%{transform:rotate(-5deg)}60%,68%,76%,84%{transform:rotate(5deg)}}
+#up{animation:press 2.6s infinite}@keyframes press{0%,8%,16%,24%,32%,60%,100%{transform:none}4%,12%,20%,28%{transform:translateX(6px)}}
+#lev rect{animation:lev 2.6s infinite;opacity:.22}#lev rect:nth-child(2){animation-name:lev2}#lev rect:nth-child(3){animation-name:lev3}#lev rect:nth-child(4){animation-name:lev4}
+@keyframes lev{0%,3%{opacity:.22}4%,96%{opacity:1}}@keyframes lev2{0%,11%{opacity:.22}12%,96%{opacity:1}}@keyframes lev3{0%,19%{opacity:.22}20%,96%{opacity:1}}@keyframes lev4{0%,27%{opacity:.22}28%,96%{opacity:1}}
+.wv{animation:wv 2.6s infinite}@keyframes wv{0%,50%,92%,100%{opacity:0}56%,86%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#lev rect{opacity:1}}
+</style>
+<div id="vol" role="dialog" aria-label="Prima di iniziare">
+  <svg viewBox="0 0 240 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g id="ph"><rect id="up" x="52" y="82" width="10" height="34" rx="4" fill="currentColor" stroke="none"/><rect x="52" y="124" width="10" height="34" rx="4" fill="currentColor" stroke="none"/>
+      <rect x="62" y="20" width="116" height="220" rx="20" stroke-width="9"/><path d="M108 38h24" stroke-width="7"/>
+      <path d="M120 72c-16 0-24 12-24 28 0 18-8 22-8 28h64c0-6-8-10-8-28 0-16-8-28-24-28zM112 138c2 8 14 8 16 0M120 72v-7" stroke-width="7"/>
+      <g id="lev" fill="currentColor" stroke="none"><rect x="86" y="196" width="12" height="16" rx="3"/><rect x="105" y="186" width="12" height="26" rx="3"/><rect x="124" y="176" width="12" height="36" rx="3"/><rect x="143" y="166" width="12" height="46" rx="3"/></g></g>
+    <g stroke="none" transform="translate(150 18) rotate(18)"><path fill="#d8342b" d="M-46 6C-40-40-6-62 34-46c16 6 22 24 18 38-10-12-20-12-26-6 6 8 8 14 8 22z"/><rect x="-54" y="0" width="96" height="21" rx="10.5" fill="#fff"/><circle cx="53" cy="-2" r="13" fill="#fff"/></g>
+    <g class="wv" stroke-width="8"><path d="M202 98c10 18 10 46 0 64M220 82c18 28 18 68 0 96M38 98c-10 18-10 46 0 64M20 82c-18 28-18 68 0 96"/></g>
+  </svg>
+  <h2>Alza il volume</h2>
+  <p>E togli il silenzioso, sennò non si sente niente.</p>
+  <button class="go" id="start">Fatto</button>
+</div>
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;transition:opacity .8s}
+.lights{position:absolute;left:0;top:0;width:100%;height:64px;z-index:4;pointer-events:none;overflow:visible}
+.lights g{transition:opacity .3s;opacity:.28}.lights g circle{opacity:0;transition:opacity .3s}.lights g.on{opacity:1}.lights g.on circle{opacity:.35;animation:tw 1.8s ease-in-out infinite}.lights g:nth-child(odd).on circle{animation-delay:-.9s}
+@keyframes tw{50%{opacity:.12}}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<button id="mute" aria-label="Disattiva i suoni" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+
+
+<style>
+#menu{background:var(--red);color:var(--paper)}
+#lista{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:min(100%,430px);margin-top:14px}
+#lista button{border:0;border-radius:12px;background:var(--paper);color:var(--wine);padding:8px 8px 9px;font:400 clamp(17px,4.9vw,21px)/1.05 Limelight,serif;display:grid;justify-items:center;align-content:center;gap:6px;transition:transform .15s}
+#lista button:active{transform:scale(.96)}#lista svg{height:clamp(62px,12.5svh,112px);width:auto;overflow:visible}#lista button{position:relative}#lista .ok{position:absolute;right:7px;top:7px;width:26px;height:26px;border-radius:50%;background:#2f7d5b;display:none;place-items:center}#lista .fatto .ok{display:grid}#lista .ok svg{height:16px!important}#msay{margin-top:4px}
+@media(min-width:900px){#lista{grid-template-columns:repeat(3,1fr);width:min(94%,860px);gap:16px;margin-top:24px}#lista button{gap:14px;padding:18px 12px 16px;font-size:24px}#lista svg{height:min(130px,17svh)}}
+#campo{z-index:2}.say{min-height:1.4em;margin-top:5px}.piede{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-top:6px}
+#torna{position:fixed;left:8px;top:6px;z-index:7;border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:inherit}#torna svg{width:24px}
+#esito{z-index:8;background:#0c2a1fd9;visibility:hidden;opacity:0;transition:opacity .3s}#esito.on{visibility:visible;opacity:1}
+.box{background:var(--paper);color:var(--wine);border-radius:14px;padding:18px 22px 12px;width:min(88vw,420px);transform:translateY(40px) rotate(3deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}#esito.on .box{transform:rotate(-1deg)}
+.box .ds svg,#card .ds svg{display:block;margin:0 auto 8px;height:clamp(120px,25svh,190px);width:auto;overflow:visible}.don svg{transform-origin:50% 0;animation:dond 2.4s ease-in-out infinite}@keyframes dond{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.box small,#card small{display:block;font-size:17px;margin-bottom:5px}.box h2{font-size:clamp(26px,7.4vw,36px)}.box p{margin:8px 0 14px}.box .txt{display:block;margin:2px auto 0}
+#fine{z-index:9;background:var(--red);color:var(--paper);gap:7px;justify-content:flex-start;padding:max(56px,8svh) 18px 0}#fine>*{position:relative;z-index:2}#fine>.lights{position:absolute}
+#fine>#paese{display:block;width:100vw;flex:1 1 0;min-height:0;max-height:220px;margin-top:auto;z-index:1}@media(max-height:719px){#psay{display:none}}.fin{cursor:pointer;fill:#4a1230}.fin.on{fill:#f5c23e}.fin:focus{outline:none}.fin:focus-visible{stroke:#d8342b;stroke-width:2}#psay{font-size:17px}.po{display:block;font-style:normal;font-size:17px;margin-top:6px;opacity:.85}#fine>h2{font-size:clamp(30px,8.6vw,56px)}
+#card{background:var(--paper);color:var(--wine);border-radius:10px;padding:16px 20px 12px;width:min(100%,440px);transform:rotate(-1deg)}#card .ds svg{height:clamp(64px,14svh,130px)}#card b{display:block;font:400 clamp(23px,6.4vw,32px)/1.15 Limelight,serif;text-wrap:balance}#card p{margin:7px 0 0;line-height:1.25}#firma{border-top:2px dotted #d8342b;padding-top:9px;margin-top:12px!important;font-size:17px}
+#fine .go{background:var(--gold);color:var(--wine)}
+@media(max-height:620px){#fine{padding-top:60px;gap:4px}#fine>h2{font-size:25px}#card{padding:9px 14px 8px;font-size:17px}#card .ds svg{margin-bottom:3px}#card small,#card .po,#firma{font-size:15px}#card b{font-size:20px}#card p{margin-top:4px}#firma{padding-top:6px;margin-top:7px!important}#fine .txt{min-height:36px}}
+@media(max-height:620px){#lista{gap:8px;margin-top:8px}#lista svg{height:52px}#lista button{padding:6px}#msay{font-size:18px}}
+</style>
+<style>
+#pacco{background:var(--paper);z-index:12;transition:transform .7s cubic-bezier(.7,0,.3,1)}#pacco.andato{transform:translateY(-100%)}#pacco h1{font-family:Limelight,serif;font-weight:400;line-height:1;margin-top:0}
+#pacco .in{max-width:560px;padding:0 30px}
+#pacco h1{font-size:clamp(50px,16vw,min(104px,17svh));margin-bottom:.35em}
+#pacco p{font-size:clamp(20px,5.4vw,26px);margin-bottom:1em}
+#pacco .go{opacity:0;visibility:hidden;transition:opacity .5s .4s}#pacco.via .go{opacity:1;visibility:visible}
+#carta{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:grab}
+#pacco.via #carta{pointer-events:none}
+#invito{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--paper);padding:20px 26px 16px 44px;border-radius:8px 40px 40px 8px;pointer-events:none;transition:.45s;width:max-content;max-width:82vw}
+#invito::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--red)}
+#invito h2{font-size:clamp(30px,8.4vw,44px)}#invito p{margin-top:4px}
+#pacco.su #invito{opacity:0;transform:translate(-50%,60%) rotate(18deg)}
+</style>
+<section id="pacco">
+  <svg class="lights" id="li" aria-hidden="true"></svg>
+  <div class="in"><h1>Buon Natale</h1>
+    <p>È un pensierino per tutte le persone che lavorano qui. Non si mangia e non si indossa, però non prende polvere.</p>
+    <p>Dentro ci sono sei giochi. Basta farne uno, ma se li fai tutti non lo diciamo a nessuno.</p>
+    <button class="go" id="v1">Andiamo</button></div>
+  <canvas id="carta" tabindex="0" role="button" aria-label="Strappa la carta"></canvas>
+  <div id="invito"><h2>Da strappare</h2><p id="hint" aria-live="polite">Passa il dito sulla carta</p></div>
+</section>
+
+<section id="menu"><h2>Scegli un gioco</h2><p id="msay">Uno alla volta, quello che vuoi.</p><div id="lista"></div></section>
+<section id="campo" hidden></section>
+<button id="torna" aria-label="Torna alla scelta" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>
+<section id="esito" role="dialog" aria-label="Risultato"><div class="box"><div class="ds"></div><small></small><h2></h2><p></p><button class="go"></button><button class="txt"></button></div></section>
+<section id="fine" hidden><svg class="lights" id="li2" aria-hidden="true"></svg><h2>Buone feste e buon 2027</h2><div id="card"><div class="ds"></div><small></small><b></b><p class="t"></p><p id="firma"></p></div><a class="go" id="wa" target="_blank" rel="noopener">Mandalo nel gruppo</a><div><button class="txt" id="rifai">Rifai</button><button class="txt" id="altro">Un altro gioco</button></div><p id="psay">È buio in paese: accendi le finestre.</p><svg id="paese" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Un paese sotto la neve con le finestre da accendere"></svg></section>
+<script src="suoni.js"></script>
+<script>
+{
+/* ====== DA CAMBIARE QUI ====== */
+const FIRMA = 'Da chi lavora con te';
+/* ============================= */
+const $ = id => document.getElementById(id), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 60) : ms)), buzz = n => { try { navigator.vibrate?.(n); } catch (e) {} };
+const store = { get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} } };
+/* ---------- suoni: registrazioni vere (suoni.js) piu' tappo e calici modellati sulle loro risonanze ---------- */
+let ac = null, out = null, rev = null, muted = false; const BUF = {};
+/* si decodifica subito, prima del tocco, cosi' il primo suono parte senza ritardo */
+try { const oc = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100);
+  for (const [k, b] of Object.entries(window.SUONI || {})) oc.decodeAudioData(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, a => { const d = a.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < .006) i++; BUF[k] = [a, Math.max(0, i/a.sampleRate - .002)]; }, () => {});
+} catch (e) {}
+function A(){
+  try {
+    if (!ac){
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   /* iPhone: suona anche con la levetta su silenzioso */
+      ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); const c = ac.createDynamicsCompressor(); c.threshold.value = -10; c.ratio.value = 4;
+      out.connect(c).connect(ac.destination); out.gain.value = muted ? 0 : 1.2;
+      const n = ac.sampleRate*1.4, b = ac.createBuffer(2, n, ac.sampleRate); for (let ch = 0; ch < 2; ch++){ const d = b.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random()*2 - 1)*Math.exp(-i/ac.sampleRate/.3); }
+      rev = ac.createConvolver(); rev.buffer = b; const g = ac.createGain(); g.gain.value = .3; rev.connect(g).connect(out); }
+    if (ac.state !== 'running') ac.resume();
+  } catch (e) { ac = null; }
+}
+/* il browser concede l'audio solo quando il dito si alza: riprova a ogni tocco */
+for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, () => { if (ac && !document.hidden) A(); }, true);
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+const any = n => Math.floor(Math.random()*n), about = (x, d = .08) => x*(1 + (Math.random()*2 - 1)*d);
+/* v volume, r velocita' (altezza), at ritardo */
+function play(k, v = 1, r = 1, at = 0){ if (!ac || !BUF[k]) return {stop(){}}; const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + at; s.buffer = BUF[k][0]; s.playbackRate.value = r; g.gain.value = v; s.connect(g).connect(out); s.start(t, BUF[k][1]);
+  return {stop(d = .3){ const n = ac.currentTime; g.gain.setTargetAtTime(0, n, d/3); try { s.stop(n + d*2); } catch (e) {} }}; }
+const knock = (v = .5, r = 1, at = 0) => play('knock' + any(4), v, about(r, .05), at);
+const tap = () => knock(.3, 1.7);
+const thud = () => knock(.8, .9);
+const creak = p => play('creak' + any(6), .5 + p*.3, about(.95 - p*.15, .1));
+const nope = () => { knock(.6, .8); knock(.5, .75, .16); };
+function tine(f, at, v){ const t = ac.currentTime + at; for (const [m, a, d] of [[1, 1, 1.9], [2, .13, .8], [6.27, .16, .16]]){ if (f*m > 15000) continue; const s = ac.createOscillator(), g = ac.createGain(); s.frequency.value = f*m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v*a, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(g); g.connect(out); g.connect(rev); s.start(t); s.stop(t + d + .05); } }
+$('mute').onclick = () => { muted = !muted; A(); if (!muted) setTimeout(tap, 30); if (out) out.gain.value = muted ? 0 : 1.2; $('mute').setAttribute('aria-pressed', muted); $('mute').setAttribute('aria-label', muted ? 'Attiva i suoni' : 'Disattiva i suoni'); };
+
+
+const snowy = (v, r = 1) => play('snow' + any(3), v, about(r, .1));
+function lights(id, n){ const el = $(id), w = innerWidth, step = w/n, col = ['#d8342b', '#f5c23e', '#4fa070', '#fff3d6']; let d = 'M0 6', b = '';
+  for (let i = 0; i < n; i++){ const x = i*step, m = x + step/2; d += `Q${m} 40 ${x + step} 6`; b += `<g transform="translate(${m} 23)"><circle cy="14" r="19" fill="${col[i % 4]}"/><path d="M-4 0h8v7h-8z" fill="#3b2a20"/><path d="M0 28c-8 0-10-12-5-21H5c5 9 3 21-5 21z" fill="${col[i % 4]}"/></g>`; }
+  el.innerHTML = `<path d="${d}" fill="none" stroke="#3b2a20" stroke-width="2.5"/>` + b; return [...el.querySelectorAll('g')]; }
+if (!reduce){ const c = $('snow'), x = c.getContext('2d'); let w, h, fl = [], t0 = 0; const fit = () => { w = c.width = innerWidth; h = c.height = innerHeight; }; fit(); addEventListener('resize', fit);
+  fl = Array.from({length: Math.min(90, Math.round(innerWidth/13))}, () => ({x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.6 + 1.2, v: Math.random()*34 + 20, a: Math.random()*6}));
+  x.fillStyle = '#fff'; const st = t => { const dt = Math.min(.05, (t - t0)/1000); t0 = t; x.clearRect(0, 0, w, h); x.fillStyle = '#fff'; x.beginPath();
+    for (const f of fl){ f.y += f.v*dt; f.a += dt; f.x += Math.sin(f.a)*14*dt; if (f.y > h + 5){ f.y = -5; f.x = Math.random()*w; } x.moveTo(f.x + f.r, f.y); x.arc(f.x, f.y, f.r, 0, 6.3); } x.fill(); requestAnimationFrame(st); }; requestAnimationFrame(st); }
+
+/* ====== TUTTE LE FRASI, un elenco per gioco ====== */
+const FRASI = {
+/* regalo: [disegno, nome, commento] */
+regali: [
+['penna', 'Una penna che scrive', 'Al primo colpo, senza scarabocchi di prova.'],
+['presa', 'Una presa libera', 'Vicina, e senza strisciare sotto la scrivania.'],
+['calzino', 'Un calzino spaiato', 'L’altro è ancora in lavatrice. Dal 2024.'],
+['tazza', 'Una tazza senza padrone', 'Era nel lavandino da ottobre. Adesso è tua.'],
+['graffette', 'Una collana di graffette', 'Fatta a mano durante una riunione lunga.'],
+['ombrello', 'Un ombrello che si apre', 'Anche con il vento. Quasi sempre.'],
+['metro', 'Un metro che torna indietro', 'Occhio alle dita quando rientra.'],
+['nastro', 'Un rotolo di nastro', 'Con l’inizio già trovato. Lavoro nostro.'],
+['chiave', 'Una chiave misteriosa', 'Apre qualcosa. Nessuno ricorda cosa.'],
+['cactus', 'Un cactus', 'Se lo dimentichi per un mese, è pure contento.'],
+['sasso', 'Un sasso', 'Bello, però. Lo abbiamo scelto tra tanti.'],
+['telecomando', 'Un telecomando con le pile', 'Il televisore non è compreso.'],
+['cucchiaino', 'L’ultimo cucchiaino pulito', 'Nascondilo bene.'],
+['postit', 'Un foglietto giallo', 'C’è scritto “ricordati”. E basta.'],
+['candela', 'Una candela profumata', 'Profumo: officina di montagna.'],
+['gomitolo', 'Un gomitolo', 'Può diventare una sciarpa. O restare un gomitolo.'],
+['papera', 'Una papera di gomma', 'Ascolta tutti i problemi e non interrompe.'],
+['lampadina', 'Una lampadina', 'Per quando manca l’idea. Attacco grande.'],
+['cassetta', 'Una cassetta', 'Serve anche una matita per riavvolgerla.'],
+['bottone', 'Un bottone di riserva', 'Di una camicia che non hai mai avuto.'],
+['coperchio', 'Un coperchio', 'Del contenitore non si sa più niente.'],
+['torcia', 'Una torcia carica', 'Rarissima. Di solito si scopre quando serve.'],
+['molletta', 'Una molletta', 'Chiude i biscotti e tiene su il morale.'],
+['mandarino', 'Un mandarino senza semi', 'Garantito. Fino al primo spicchio.']],
+previsioni: [
+'Troverai parcheggio davanti all’ingresso. Una volta, quando piove.', 'La stampante partirà al primo colpo. Nessuno sarà lì a vederlo.', 'Un file chiamato “definitivo” lo sarà davvero.', 'Ritroverai la penna sparita a marzo.', 'Berrai un caffè ancora caldo fino in fondo.',
+'Un lunedì sembrerà un giovedì.', 'Indovinerai la password al primo tentativo.', 'Una riunione finirà prima dell’orario. Ne parlerete per mesi.', 'Troverai il pezzo giusto nel primo cassetto.', 'Qualcuno risponderà alla mail con una risposta.',
+'La chiavetta USB entrerà dal verso giusto.', 'Prenderai tutti i semafori verdi. Di domenica, però.', 'Il muletto sarà libero proprio quando ti serve.', 'Leggerai le istruzioni prima di montare qualcosa.', 'Comprerai un’agenda e la userai fino a metà febbraio.',
+'Il telefono squillerà solo quando hai le mani libere.', 'Finirai un burrocacao senza perderlo.', 'Qualcuno rimetterà la pinza al suo posto.', 'Riderai per una cosa vecchia di tre anni, nel momento sbagliato.', 'L’ombrello resterà con te fino a dicembre.',
+'Dirai “cinque minuti” e saranno cinque.', 'Il distributore ti darà due merendine invece di una.', 'Scoprirai a cosa serve quel tasto.', 'Un venerdì pomeriggio non succederà niente. Bellissimo.', 'Capirai al volo un foglio scritto a mano.',
+'Il pacco arriverà quando ci sei.', 'Le cuffie usciranno dalla tasca senza nodi.', 'Il meteo ci prenderà. Una settimana intera.', 'Darai il nome giusto a tutti, anche dopo le ferie.', 'Troverai dieci euro nel giubbotto dell’anno scorso.', 'Aprirai un sacchetto dal lato giusto.', 'Il navigatore dirà “sei arrivato” e sarà vero.'],
+premi: [
+'La fetta di panettone con più canditi. O senza, decidi tu.', 'Dieci minuti di silenzio. Consecutivi.', 'Il posto vicino al termosifone.', 'Un “avevi ragione” da usare quando vuoi.', 'Il diritto di scegliere la musica. Per una canzone.', 'Un maglione con la renna. Il naso si accende.', 'Una scusa pronta per non ballare.', 'L’ultimo cioccolatino della scatola, quello buono.',
+'Un pisolino di dieci minuti che dura due ore.', 'Mezzo torrone. L’altra metà ha rotto il coltello.', 'Un applauso. Immaginalo forte.', 'Una barzelletta che non fa ridere, ma dura poco.', 'Il telefono carico fino a sera.', 'Una giornata senza “hai visto la mail?”.', 'Il guanto perso l’inverno scorso.', 'Una palla di neve. Da ritirare quando nevica.',
+'Una mattina senza sveglia. Il gatto non è informato.', 'La carta regalo bella, da stirare e riusare.', 'Il film lo scegli tu, senza votazioni.', 'Un biscotto a forma di albero. O di nuvola, è venuto così.', 'Tre minuti di doccia bollente in più.', 'La coperta, tutta dalla tua parte.', 'Un parcheggio in discesa.', 'Le briciole in fondo al sacchetto, che sono la parte migliore.', 'Un “ci penso io” detto da qualcun altro.', 'Una cioccolata calda senza la pellicina.'],
+/* smorfia: [numero, voce] */
+smorfie: [[1, 'il primo che arriva e accende le luci'], [3, 'le chiavi che erano in tasca'], [4, 'la sedia che cigola'], [6, 'il caffè, il primo'], [7, 'il caffè, il sesto'], [9, 'la porta che va tirata, non spinta'], [11, 'le scale quando l’ascensore è rotto'], [12, 'la pausa pranzo'], [13, 'l’aggiornamento che parte da solo'], [15, 'il quarto d’ora che diventa un’ora'], [17, 'il venerdì pomeriggio'], [18, 'il file “definitivo 2”'], [20, 'la chiamata senza audio'], [22, 'il cassetto dove finisce tutto'], [24, 'la vigilia di qualunque scadenza'], [25, 'il panettone sulla fotocopiatrice'], [27, 'la stampante inceppata'], [28, 'lo scotch senza inizio'], [30, 'la fine del mese'], [31, 'il compleanno che ci siamo ricordati tardi'], [33, 'il “ci aggiorniamo”'], [35, 'il “come da accordi”'], [36, 'il badge dimenticato a casa'], [38, 'il termosifone a palla'], [39, 'la finestra: chi apre e chi chiude'], [41, 'la password scaduta'], [42, 'la risposta a tutti'], [44, 'il “un attimo solo”'], [46, 'il cavo di chissà cosa'], [47, 'il pezzo che avanza dopo il montaggio'], [48, 'il muletto in mezzo'], [50, 'la mezza giornata che dura il doppio'], [52, 'la settimana che vola'], [55, 'la fila alla macchinetta'], [57, 'il resto che la macchinetta si tiene'], [60, 'il minuto prima di uscire'], [63, 'la penna prestata'], [66, 'la neve sul parabrezza'], [69, 'il foglio messo al contrario'], [71, 'il “chi ha preso la mia tazza?”'], [73, 'la luce lasciata accesa'], [77, 'chi fischietta in corridoio'], [80, 'la musica d’attesa'], [84, 'il pacco per il piano sbagliato'], [88, 'gli occhiali sulla testa'], [90, 'il “buone feste” ripetuto dieci volte']],
+/* ogni risposta vale un punto per due addobbi; in ogni domanda gli otto addobbi compaiono una volta sola */
+domande: [
+['Suona la sveglia. Che si fa?', [['Su subito, senza pensarci', 'stella', 'campanella'], ['Altri cinque minuti, tre volte', 'lucina', 'pigna'], ['Era già spenta. Mistero', 'filo', 'puntale'], ['Prima si mangia, poi si vede', 'omino', 'pallina']]],
+['C’è un ultimo cioccolatino.', [['Lo divido', 'pallina', 'stella'], ['Quale cioccolatino?', 'omino', 'lucina'], ['Lo annuncio a tutti', 'campanella', 'puntale'], ['Lo tengo per dopo e me lo scordo', 'pigna', 'filo']]],
+['Le istruzioni di montaggio.', [['Dalla prima pagina', 'stella', 'pigna'], ['Solo le figure', 'pallina', 'puntale'], ['A cosa serve questa vite che avanza?', 'filo', 'omino'], ['Le leggo a voce alta', 'campanella', 'lucina']]],
+['Come si prepara la valigia?', [['Con una lista', 'stella', 'filo'], ['Dieci minuti prima', 'lucina', 'puntale'], ['Tre maglioni e niente calzini', 'omino', 'campanella'], ['È ancora fatta dall’ultima volta', 'pigna', 'pallina']]],
+['Al karaoke.', [['La prima canzone è mia', 'stella', 'puntale'], ['Solo i cori', 'pallina', 'filo'], ['Canto forte, le parole dopo', 'campanella', 'omino'], ['Tengo i cappotti', 'pigna', 'lucina']]],
+['Quante schede aperte sul telefono?', [['Due', 'pigna', 'stella'], ['Novantanove e la faccina', 'filo', 'lucina'], ['Si possono chiudere?', 'puntale', 'omino'], ['Quelle giuste, le altre sono ricette', 'pallina', 'campanella']]],
+['Piove e non c’è l’ombrello.', [['Si corre', 'lucina', 'stella'], ['Si aspetta che smetta', 'pigna', 'puntale'], ['Si balla, ormai è fatta', 'pallina', 'omino'], ['Lo racconto per una settimana', 'campanella', 'filo']]],
+['Un messaggio vocale di sei minuti.', [['Lo ascolto a velocità doppia', 'stella', 'omino'], ['Rispondo con uno di sette', 'campanella', 'pigna'], ['“Poi lo sento”', 'filo', 'pallina'], ['L’ho mandato io', 'lucina', 'puntale']]],
+['Il posto migliore a tavola.', [['Capotavola', 'stella', 'lucina'], ['Vicino al pane', 'omino', 'pigna'], ['Dove c’è più chiasso', 'campanella', 'pallina'], ['Dove capita, anche sullo sgabello', 'puntale', 'filo']]],
+['Si addobba l’albero.', [['Le distanze si misurano', 'stella', 'pallina'], ['Tutto davanti, dietro non si vede', 'puntale', 'campanella'], ['Io sbroglio le luci', 'filo', 'lucina'], ['Io controllo i biscotti', 'omino', 'pigna']]],
+['Che superpotere, tra questi?', [['Trovare sempre posto', 'pallina', 'pigna'], ['Sapere dove sono le chiavi', 'filo', 'stella'], ['Mangiare senza briciole', 'omino', 'puntale'], ['Accendere le luci con lo sguardo', 'lucina', 'campanella']]],
+['Primo giorno di neve.', [['Pupazzo, subito', 'omino', 'stella'], ['Pala in mano, e si brontola', 'pigna', 'campanella'], ['Foto. Quaranta foto', 'lucina', 'pallina'], ['Nel posto sbagliato con le scarpe sbagliate', 'puntale', 'filo']]],
+['La lista della spesa.', [['Divisa per corsia', 'stella', 'campanella'], ['È a casa sul tavolo', 'filo', 'puntale'], ['Tutto tranne quello che serviva', 'lucina', 'omino'], ['Non serve: sempre le stesse cose', 'pigna', 'pallina']]]],
+addobbi: {
+stella: ['la stella', ['Stai in alto e non lo fai pesare a nessuno.', 'Finché non ci sei tu, l’albero non è finito.', 'Tutti ti guardano. Tu guardi se le palline sono dritte.', 'Hai cinque punte e un’idea per ognuna.', 'Se manchi se ne accorgono anche dalla strada.', 'Da lassù vedi tutto. Anche chi ruba i cioccolatini.']],
+lucina: ['la lucina che lampeggia da sola', ['Le altre vanno a tempo. Tu hai il tuo, ed è più divertente.', 'Nessuno ha capito come fai, ma guai a toccarti.', 'Ti accendi quando gli altri stanno per andare a dormire.', 'Sembra un difetto. È lo spettacolo migliore dell’albero.', 'Un attimo ci sei, un attimo no. Poi torni con un’idea.', 'Ci hanno provato in tre a regolarti. Hanno rinunciato.']],
+filo: ['il filo annodato', ['Un po’ di confusione, ma alla fine tieni insieme tutto.', 'Ti avevano riposto in ordine. Giurano tutti di sì.', 'Ci vuole pazienza, poi illumini tutta la stanza.', 'Il nodo fa parte del progetto.', 'Dentro la scatola fai amicizia con chiunque.', 'Per trovarti il capo ci vuole un’ora. Ne vale la pena.']],
+pallina: ['la pallina', ['Stai bene ovunque ti mettano.', 'Quando cadi rimbalzi. Più o meno.', 'Un classico: ogni anno si riparte da te.', 'Ci si specchia volentieri, anche se il naso viene enorme.', 'Trovi sempre il ramo giusto, senza fare rumore.', 'In compagnia dai il meglio. Anche nella scatola, però, ti fai volere bene.']],
+puntale: ['il puntale storto', ['Ti raddrizzano ogni sera. Ogni mattina hai la tua opinione.', 'Da una certa angolazione è l’albero a essere storto.', 'Pendi un po’, però non molli.', 'Dritto era più noioso.', 'Sei il motivo per cui le foto vengono simpatiche.', 'Ci hanno messo del nastro. Hai vinto tu.']],
+campanella: ['la campanella', ['Si sa sempre quando arrivi. E fa piacere.', 'Basta un soffio e parte il racconto.', 'Le notizie le sai prima, e le dai meglio.', 'Il silenzio con te dura poco. Meno male.', 'Il gatto è il tuo ammiratore numero uno.', 'Ti sentono fino in fondo al corridoio, e senza urlare.']],
+omino: ['l’omino di pan di zenzero', ['Sorridi anche con un bottone in meno.', 'Dove ci sei tu, prima o poi c’è da mangiare.', 'Ti vogliono bene tutti. Qualcuno troppo: occhio al braccio.', 'Fuori croccante, dentro anche. Ma con lo zenzero.', 'La glassa è venuta storta e ti sta benissimo.', 'Profumi di festa già dal due novembre.']],
+pigna: ['la pigna', ['L’unico addobbo che nel bosco c’è stato davvero.', 'Poche parole, tutte al posto giusto.', 'Non luccichi e non ti interessa. Rispetto.', 'Resisti a traslochi, gatti e scatoloni.', 'Fuori si punge un po’, eppure ti portano a casa tutti.', 'Le mode passano. Tu eri qui prima dell’albero.']]}
+};
+
+/* una riga in piu' sul biglietto, pescata a parte: con questa due colleghi con la stessa frase hanno quasi sempre un biglietto diverso */
+const POSTILLE = {
+palla: ['Lo dice la neve.', 'Nessuno ci crederà.', 'Servono testimoni.', 'Fai una foto, sennò non vale.', 'Poi torna tutto normale.', 'Non chiedere come lo sappiamo.', 'Sembrava impossibile anche a noi.', 'Se non succede, si rifà nel 2028.', 'Lo racconterai almeno tre volte.', 'Qualcuno dirà che è stato un caso.', 'Succederà quando non ci pensi più.', 'Mettilo in agenda.', 'Tieni il telefono pronto.', 'Nel dubbio, fai finta di niente.', 'Ci giochiamo un panettone.', 'La palla di neve sbaglia poco.'],
+vetro: ['Non cumulabile con altri premi.', 'Da usare con calma.', 'Il regolamento si è perso.', 'Chi controllava era in pausa.', 'Nessuna renna è stata disturbata.', 'Si può cedere, ma è un peccato.', 'Estrazione regolarissima.', 'Era l’ultimo.', 'Lo volevano in tanti.', 'Si accettano scambi.', 'Non si converte in panettoni.', 'Complimenti dalla giuria.', 'Ritiro: quando capita.', 'Scade quando te ne dimentichi.', 'Vale doppio se nevica.', 'Da raccontare senza esagerare.'],
+pacchi: ['Scelto con cura, o quasi.', 'Non si cambia.', 'Lo scontrino è in un altro pacco.', 'Impacchettato di corsa.', 'Era in offerta.', 'Garanzia: fino a stasera.', 'Istruzioni in finlandese.', 'Il fiocco va restituito.', 'Già collaudato dalle renne.', 'Taglia unica.', 'Edizione limitata: uno.', 'Se non piace, si ricicla l’anno prossimo.', 'Arriva dal fondo del sacco.', 'Pesava più la carta.', 'Sullo scaffale fa la sua figura.', 'Fragile. O forse no.', 'Consegnato in slitta, seconda classe.'],
+addobbo: ['davanti, dove si vede.', 'in basso, a portata di gatto.', 'di fianco alla finestra.', 'dietro, ma con vista.', 'vicino alla presa.', 'accanto al cioccolatino mancante.', 'sul ramo che pende.', 'a metà, nel punto migliore.', 'dove arriva la luce.', 'lontano dal termosifone.', 'vicino all’addobbo fatto a mano.', 'sul ramo più robusto.', 'dove l’albero fa la curva.', 'dal lato delle foto.', 'appena sopra i pacchi.', 'dove capita, e sta bene così.'].map(p => 'Dove stai: ' + p)};
+function postilla(id){ const l = POSTILLE[id]; if (!l) return ''; if (id === 'palla' && rnd(3) === 0) return `Probabilità: ${51 + rnd(47)}%.`; if (id === 'vetro' && rnd(3) === 0) return `Biglietto numero ${1000 + rnd(9000)}.`; return una('post-' + id, l); }
+/* disegni piatti, tutti in 100x100 */
+const L = (d, c = '#6a0d2e', w = 4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, F = (d, c) => `<path d="${d}" fill="${c}"/>`, O = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const DIS = {
+penna: F('M20 88 24 70 72 14l14 12-48 56z', '#2f7d5b') + F('M20 88l4-18 14 12z', '#fff3d6') + F('M20 88l2-8 6 5z', '#6a0d2e') + F('M64 23l14 12 8-9-14-12z', '#f5c23e'),
+presa: F('M14 30h72a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z', '#fffaf0') + O(28, 51, 14, '#d9cdb0') + O(72, 51, 14, '#d9cdb0') + [23, 28, 33, 67, 72, 77].map(x => O(x, 51, 2.6, '#6a0d2e')).join('') + F('M46 46h8v10h-8z', '#d8342b') + L('M50 72c0 14-20 4-20 20', '#6a0d2e', 5),
+calzino: F('M34 8h32v44L54 66 34 88c-14 10-28-6-18-18l18-18z', '#c3272f') + F('M34 8h32v12H34zM34 28h32v8H34z', '#fff3d6') + F('M16 70c-10 12 4 28 18 18l6-7-17-18z', '#f5c23e'),
+tazza: L('M70 40h10c14 0 14 26 0 26H70', '#2f7d5b', 8) + F('M16 28h56v44c0 10-6 16-14 16H30c-8 0-14-6-14-16z', '#2f7d5b') + F('M16 44h56v14H16z', '#fff3d6') + L('M32 18c-6-6 6-8 0-14M50 18c-6-6 6-8 0-14', '#6a0d2e', 4),
+graffette: [[20, 30, -30], [44, 48, 20], [68, 34, -40], [80, 62, 60], [52, 78, 10], [22, 66, 50]].map(([x, y, a], i) => `<g transform="translate(${x} ${y}) rotate(${a})">${L('M-6-12v20a6 6 0 0 0 12 0V-10a4 4 0 0 0-8 0V6', ['#d8342b', '#2f7d5b', '#e09a1b'][i % 3], 4)}</g>`).join(''),
+ombrello: F('M6 52C8 4 92 4 94 52c-8-8-16-8-22 0-6-8-16-8-22 0-6-8-16-8-22 0-6-8-14-8-22 0z', '#d8342b') + F('M50 16c-14 6-22 20-22 36 6-8 16-8 22 0 6-8 16-8 22 0 0-16-8-30-22-36z', '#f5c23e') + L('M50 8v8M50 52v32c0 12 16 12 16 0', '#6a0d2e', 5),
+metro: F('M12 26h46c14 0 22 10 22 24v30H12z', '#f5c23e') + O(42, 54, 18, '#6a0d2e') + O(42, 54, 8, '#fff3d6') + F('M80 68h16v12H80z', '#fffaf0') + L('M84 68v6M90 68v6M96 64v20', '#6a0d2e', 3),
+nastro: F('M50 10a40 40 0 1 0 0 80h42V76H78A40 40 0 0 0 50 10zm0 22a18 18 0 1 1 0 36 18 18 0 0 1 0-36z', '#d9954a') + F('M50 32a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm0 6a12 12 0 1 1 0 24 12 12 0 0 1 0-24z', '#fff3d6') + F('M86 74h8l-3 5 3 4-3 4 3 5h-8z', '#c3272f'),
+chiave: O(28, 32, 20, '#e09a1b') + O(28, 32, 9, '#fff3d6') + F('m40 40 46 40-6 8-8-6-6 8-8-7 6-8-32-27z', '#e09a1b'),
+cactus: F('M42 72V22c0-12 18-12 18 0v50z', '#2f7d5b') + L('M46 54H30V38M56 46h16V30', '#2f7d5b', 12) + F('M28 68h46l-6 26H34z', '#c3272f') + L('M50 24v6M50 38v6M50 52v6M30 42v4M72 34v4', '#fff3d6', 3) + O(51, 14, 6, '#f5c23e'),
+sasso: F('M8 74c-4-20 14-24 20-38 6-12 30-14 40 2 6 12 26 14 24 34-2 14-20 14-42 14S12 88 8 74z', '#8c93a0') + F('M28 44c6-12 22-14 30-4-10 0-20 4-26 14z', '#b9bfc9') + L('M34 62v3M58 62v3M40 73c4 4 10 4 14 0', '#3c3f4a', 5),
+telecomando: `<g transform="rotate(14 50 50)">${F('M32 6h36a8 8 0 0 1 8 8v72a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z', '#3c3f4a') + O(50, 20, 6, '#d8342b') + [38, 54, 70].map(y => [36, 50, 64].map(x => O(x, y, 5, '#fff3d6')).join('')).join('') + F('M40 82h20v5H40z', '#f5c23e')}</g>`,
+cucchiaino: `<g transform="rotate(38 50 50)"><ellipse cx="50" cy="24" rx="15" ry="21" fill="#9aa4b0"/><ellipse cx="47" cy="22" rx="8" ry="14" fill="#d3dae2"/>${F('M46 42h8l3 50c0 7-14 7-14 0z', '#9aa4b0')}</g>` + L('M82 12v14M75 19h14M16 68v10M11 73h10', '#e09a1b', 4),
+postit: `<g transform="rotate(-5 50 50)">${F('M14 14h72v52L66 86H14z', '#f5c23e') + F('M86 66H66v20z', '#d99e1c') + L('M26 36h46M26 50h30', '#6a0d2e', 5)}</g>`,
+candela: F('M30 40h40v50H30z', '#fffaf0') + F('M30 56h40v20H30z', '#2f7d5b') + F('M50 6c12 14 8 24 0 24s-12-10 0-24z', '#f5a01e') + L('M50 30v10', '#6a0d2e', 4) + F('M30 40h40v6c-6 10-10 0-16 2s-8 10-12 2-8 0-12-2z', '#e6d9b8') + F('M20 88h60v6H20z', '#6a0d2e'),
+gomitolo: O(46, 48, 34, '#c3272f') + L('M18 36c20-16 40-14 58-2M14 52c22-14 44-12 64 4M22 70c16-14 34-12 50-2M36 18c-10 20-8 40 4 62M56 16c12 20 10 44-4 64', '#f08a80', 4) + L('M66 76c8 14 18 4 26 14', '#c3272f', 5),
+papera: F('M8 62c16 6 20-4 34-6-10-26 34-40 40-10 2 10-4 14-4 20 8 22-22 24-38 24S8 84 8 62z', '#f5c23e') + F('M80 40c10-4 14 0 16 4-6 6-12 6-16 4z', '#e0701b') + O(66, 38, 4, '#3c3f4a') + L('M30 70c8 8 18 6 24-2', '#d99e1c', 5),
+lampadina: F('M50 6c-36 0-40 42-16 56v10h32V62C90 48 86 6 50 6z', '#f5c23e') + L('M42 60 38 40l12 8 12-8-4 20', '#6a0d2e', 3) + F('M34 74h32v6H34zM36 82h28v6H36zM42 90h16v4H42z', '#8c93a0'),
+cassetta: F('M10 22h80a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z', '#3c3f4a') + F('M14 30h72v30H14z', '#fff3d6') + F('M14 30h72v7H14z', '#d8342b') + O(34, 50, 7, '#3c3f4a') + O(66, 50, 7, '#3c3f4a') + O(34, 50, 3, '#fff') + O(66, 50, 3, '#fff') + F('M28 80l5-13h34l5 13z', '#8c93a0'),
+bottone: O(50, 50, 40, '#2f7d5b') + O(50, 50, 31, '#4fa070') + [[40, 40], [60, 40], [40, 60], [60, 60]].map(p => O(...p, 5, '#14402f')).join('') + L('M40 40 60 60M60 40 40 60', '#f5c23e', 3),
+coperchio: '<ellipse cx="50" cy="66" rx="44" ry="14" fill="#1f5b86"/>' + F('M8 62c4-26 80-26 84 0z', '#3f86b5') + O(50, 38, 8, '#d8342b') + L('M24 54c8-6 14-8 22-8', '#a8d3ea', 4),
+torcia: `<g transform="rotate(-28 50 50)">${F('M4 40h50v20H4z', '#c3272f') + F('M54 40l16-10v40L54 60z', '#3c3f4a') + F('M72 30l28-14v68L72 70z', '#f9dc7c') + F('M22 36h12v6H22z', '#f5c23e')}</g>`,
+molletta: `<g transform="rotate(20 50 50)">${F('M34 6h12l2 40-4 48H34z', '#d9954a') + F('M66 6H54l-2 40 4 48h10z', '#b8702c') + L('M30 46h40M32 54h36', '#8c93a0', 5)}</g>`,
+mandarino: '<ellipse cx="50" cy="56" rx="40" ry="34" fill="#ee7d1c"/>' + '<ellipse cx="38" cy="46" rx="14" ry="9" fill="#f7a44e"/>' + F('M50 26c4-18 22-22 32-16-4 14-20 20-32 16z', '#2f7d5b') + L('M50 28v-10', '#6a0d2e', 4) + [[60, 66], [46, 74], [70, 54]].map(p => O(...p, 2, '#c95f0c')).join('')};
+/* addobbi: 120x150, appesi al punto 60,0 */
+const filo_ = '<path d="M60 0v26" stroke="#8a6a1c" stroke-width="3"/>';
+const ADD = {
+stella: filo_ + F('m60 24 16 34 38 5-28 26 8 38-34-19-34 19 8-38L6 63l38-5z', '#f5c23e') + F('m60 24 16 34-16 26zM114 63 86 89 60 84zM94 127 60 108V84zM26 127l8-38 26-5zM6 63l38-5 16 26z', '#e0a51f') + L('M50 78v3M70 78v3M53 88c4 4 10 4 14 0', '#6a0d2e', 4),
+lucina: L('M0 14Q30 34 60 22T120 14', '#14402f', 5) + F('M48 22h24v20H48z', '#14402f') + O(60, 82, 52, '#ffe9a0') + F('M60 134c-26 0-32-44-14-92h28c18 48 12 92-14 92z', '#d8342b') + F('M46 62c-6 22-4 38 2 50 2-20 0-34 4-50z', '#f58a80') + L('M52 86h1M68 86h1M52 98c5 5 12 5 17 0', '#fff3d6', 5) + L('M12 50 2 44M108 50l10-6M10 112l-9 6M110 112l9 6', '#e09a1b', 5),
+filo: L('M0 16C40 0 90 30 100 54S40 110 26 80 90 30 96 88 30 132 20 104 70 40 60 116s50 20 60 24', '#14402f', 5) + [[34, 14, '#d8342b'], [98, 50, '#f5c23e'], [24, 78, '#4fa070'], [70, 66, '#d8342b'], [97, 92, '#4fa070'], [22, 108, '#f5c23e'], [58, 118, '#d8342b'], [92, 134, '#4fa070']].map(([x, y, c]) => O(x, y, 11, c + '55') + `<ellipse cx="${x}" cy="${y + 3}" rx="6" ry="9" fill="${c}"/>`).join(''),
+pallina: filo_ + F('M50 24h20v14H50z', '#c98a4b') + O(60, 88, 52, '#c3272f') + F('M9 76c30 14 72 14 102 0 1 8 1 16 0 24-30 14-72 14-102 0-1-8-1-16 0-24z', '#fff3d6') + [22, 41, 60, 79, 98].map((x, i) => F(`m${x} ${82 + (i % 4 ? 5 : 0)} 6 8-6 8-6-8z`, '#2f7d5b')).join('') + L('M26 60c6-12 14-18 24-21', '#f08a80', 6),
+puntale: `<g transform="rotate(17 60 120)">${F('M60 0c5 20 8 32 8 44H52c0-12 3-24 8-44z', '#f5c23e') + O(60, 60, 20, '#c3272f') + F('M41 54h38v10H41z', '#fff3d6') + O(60, 96, 27, '#f5c23e') + L('M52 92v3M68 92v3M53 104c5 4 10 4 14 0', '#6a0d2e', 4) + F('M48 120h24l6 26H42z', '#e0a51f')}</g>` + F('M20 150 60 118l40 32z', '#2f7d5b'),
+campanella: filo_ + L('M60 26c-14-18-34-6-22 6 6 6 16 2 22-6zM60 26c14-18 34-6 22 6-6 6-16 2-22-6z', '#c3272f', 6) + O(60, 126, 13, '#b8781a') + F('M60 34c-34 0-30 46-38 66-3 8-10 10-10 18h96c0-8-7-10-10-18-8-20-4-66-38-66z', '#f5c23e') + F('M18 104h84l6 14H12z', '#e0a51f') + L('M38 56c-4 12-4 22-7 34', '#fff0b0', 6) + L('M52 76v3M68 76v3M53 88c5 4 10 4 14 0', '#6a0d2e', 4),
+omino: filo_ + O(60, 46, 27, '#b8702c') + L('M24 84h72', '#b8702c', 24) + L('M50 100 40 134M70 100l10 34', '#b8702c', 25) + F('M42 70h36v48H42z', '#b8702c') + L('M20 78v12M100 78v12M29 132l22 6M69 138l22-6M38 34c6-8 12-10 22-10s16 2 22 10', '#fff', 4) + O(51, 44, 3.5, '#fff') + O(69, 44, 3.5, '#fff') + L('M49 55c6 7 16 7 22 0', '#fff', 4) + O(60, 84, 5, '#d8342b') + O(60, 100, 5, '#2f7d5b'),
+pigna: filo_ + F('M60 34c-20-14-40-6-46 2 16 8 34 6 46-2zM60 34c20-14 40-6 46 2-16 8-34 6-46-2z', '#2f7d5b') + F('M60 146c-30-10-42-40-36-66 6-24 22-38 36-46 14 8 30 22 36 46 6 26-6 56-36 66z', '#7a4420') + [[60, 50], [44, 64], [76, 64], [60, 78], [32, 82], [88, 82], [45, 94], [75, 94], [60, 110], [34, 108], [86, 108], [48, 124], [72, 124]].map(([x, y]) => F(`M${x - 13} ${y - 6}q13-10 26 0q-3 16-13 18q-10-2-13-18z`, '#b8702c') + L(`M${x - 11} ${y - 5}q11-8 22 0`, '#fff', 3)).join('')};
+const ico = (k, s = '') => `<svg viewBox="-4 -4 108 108" aria-hidden="true" ${s}>${DIS[k]}</svg>`, addo = (k, s = '') => `<svg viewBox="-6 0 132 152" aria-hidden="true" ${s}>${ADD[k]}</svg>`;
+
+/* sorteggio: casuale davvero (crypto), senza ripetere una frase finche' non sono uscite tutte; ogni telefono ricorda le sue */
+const rnd = n => { const m = Math.floor(4294967296/n)*n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= m); return a[0] % n; };
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function pesca(chiave, quante, tot, evita = []){ let v; try { v = JSON.parse(store.get('visti-' + chiave)) || []; } catch (e) { v = []; } v = v.filter(i => i < tot); const out = [];
+  while (out.length < quante){ let liberi = [...Array(tot).keys()].filter(i => !v.includes(i) && !out.includes(i) && !evita.includes(i)); if (!liberi.length){ v = [...out]; liberi = [...Array(tot).keys()].filter(i => !out.includes(i)); } const i = liberi[rnd(liberi.length)]; out.push(i); v.push(i); }
+  store.set('visti-' + chiave, JSON.stringify(v)); return out; }
+const una = (chiave, lista) => lista[pesca(chiave, 1, lista.length)[0]];
+/* due pulsanti di scelta, uguali in tutti i giochi */
+const scelta = (el, a, b) => new Promise(r => { el.innerHTML = `<button class="go">${a}</button><button class="txt">${b}</button>`; const [x, y] = el.children; x.onclick = () => { A(); tap(); r(true); }; y.onclick = () => { A(); tap(); r(false); }; });
+const min = s => s[0].toLowerCase() + s.slice(1);
+const GIOCHI = [];
+const tear = v => play('tear' + any(4), v, about(1, .12)), puff = v => play('puff', v, about(1, .07)), click = (v = .6, r = 1) => play('switch', v, r);
+window.__tine = (f, t, v) => { if (ac) tine(f, t, v); };
+/* "Jingle Bells" (1857) al carillon */
+let note_ = []; const zitto = () => { note_.forEach(clearTimeout); note_ = []; };
+function song(){ if (!ac) return; zitto(); const tine = (f, t, v) => note_.push(setTimeout(() => window.__tine(f, .01, v), t*1000)); const N = {C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99}, q = .3; let t = .2;
+  for (const n of 'E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4'.split(' ')){ tine(N[n[0]], t + Math.random()*.012, .22); t += n.slice(1)*q; }
+  t = .2; for (const c of 'CCCCFCDGCCCCFCGC') { const b = {C: 261.63, F: 349.23, G: 392, D: 293.66}[c]; tine(b, t, .13); tine(b*1.498, t + 2*q, .07); t += 4*q; } }
+
+const li = lights('li', Math.min(16, Math.round(innerWidth/48))), li2 = lights('li2', Math.min(16, Math.round(innerWidth/48)));
+const tree = (x, cx, cy, s, a, b) => { x.fillStyle = a; for (const [y, w, h] of [[-50, 24, 34], [-28, 32, 38], [-2, 40, 42]]){ x.beginPath(); x.moveTo(cx, cy + y*s); x.lineTo(cx + w*s, cy + (y + h)*s); x.lineTo(cx - w*s, cy + (y + h)*s); x.fill(); } x.fillStyle = b; x.fillRect(cx - 5*s, cy + 40*s, 10*s, 12*s); };
+const star = (x, cx, cy, r) => { x.beginPath(); for (let i = 0; i < 10; i++){ const a = i*Math.PI/5 - Math.PI/2, q = i % 2 ? r*.45 : r; x.lineTo(cx + Math.cos(a)*q, cy + Math.sin(a)*q); } x.closePath(); x.fill(); };
+{ const c = $('carta'), x = c.getContext('2d'), P = $('pacco'), G = 14; let W, H, K, grid, gone = 0, done = false, prev = null, bits = [], lastS = 0, dist = 0, raf = 0, pat, taps = 0;
+  const paint = () => { const d = Math.min(devicePixelRatio || 1, 2); W = P.clientWidth; H = P.clientHeight; c.width = W*d; c.height = H*d; K = d;
+    pat = document.createElement('canvas'); pat.width = c.width; pat.height = c.height; const p = pat.getContext('2d'); p.scale(d, d); p.fillStyle = '#c3272f'; p.fillRect(0, 0, W, H);
+    const S = 92; for (let r = -1; r*S < H + S; r++) for (let k = -1; k*S < W + S; k++){ const X = k*S + (r % 2 ? S/2 : 0) + 20, Y = r*S + 30; if ((r + k) % 2) tree(p, X, Y, .62, '#fff3d6', '#fff3d6'); else { p.fillStyle = '#f5c23e'; star(p, X, Y, 17); } p.fillStyle = '#96161f'; p.beginPath(); p.arc(X + S/2, Y, 4, 0, 7); p.fill(); }
+    const w = Math.min(60, W*.13); for (const [a, b, e, f] of [[W/2 - w/2, 0, w, H], [0, H/2 - w/2, W, w]]){ p.fillStyle = '#1d6a4b'; p.fillRect(a, b, e, f); p.fillStyle = '#2f8a63'; e < f ? (p.fillRect(a + 6, b, 5, f), p.fillRect(a + e - 11, b, 5, f)) : (p.fillRect(a, b + 6, e, 5), p.fillRect(a, b + f - 11, e, 5)); }
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.drawImage(pat, 0, 0); x.setTransform(d, 0, 0, d, 0, 0); grid = new Uint8Array(G*Math.ceil(G*H/W)); gone = 0; };
+  const cols = G, cell = () => W/G;
+  /* uno strappo e' una striscia dai bordi irregolari: prima il bianco della carta, poi il buco */
+  const rip = (ax, ay, bx, by, w) => { const L = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay)/L, ny = (bx - ax)/L, n = Math.max(2, Math.ceil(L/9)), l = [], r = [];
+    for (let i = -1; i <= n + 1; i++){ const t = i/n, e = i < 0 || i > n ? .45 : 1; l.push([ax + (bx - ax)*t + nx*w*e*(.75 + Math.random()*.4), ay + (by - ay)*t + ny*w*e*(.75 + Math.random()*.4)]); r.unshift([ax + (bx - ax)*t - nx*w*e*(.75 + Math.random()*.4), ay + (by - ay)*t - ny*w*e*(.75 + Math.random()*.4)]); }
+    const poly = [...l, ...r], path = (m) => { x.beginPath(); poly.forEach(([X, Y], i) => x.lineTo(X + (i < l.length ? nx : -nx)*m, Y + (i < l.length ? ny : -ny)*m)); x.closePath(); x.fill(); };
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = '#fffaf0'; path(7); x.globalCompositeOperation = 'destination-out'; path(0); x.globalCompositeOperation = 'source-over';
+    const z = cell(); for (let i = 0; i <= n; i++) for (let o = -1; o <= 1; o += .5){ const X = Math.floor((ax + (bx - ax)*i/n + nx*w*o*.8)/z), Y = Math.floor((ay + (by - ay)*i/n + ny*w*o*.8)/z), k = Y*cols + X; if (X >= 0 && X < cols && Y >= 0 && k < grid.length && !grid[k]){ grid[k] = 1; gone++; } } };
+  /* pezzetti che cadono, ritagliati dalla carta vera */
+  const scrap = (X, Y, s) => { const e = document.createElement('canvas'), z = s*2; e.width = e.height = z; const y = e.getContext('2d'); y.beginPath(); for (let i = 0; i < 9; i++){ const a = i/9*6.283, q = s*(.6 + Math.random()*.4); y.lineTo(s + Math.cos(a)*q, s + Math.sin(a)*q*.75); } y.closePath(); y.fillStyle = '#fffaf0'; y.fill(); y.clip(); y.drawImage(pat, (X - s + 3)*K, (Y - s + 3)*K, z*K, z*K, 3, 3, z, z); falling.push({e, x: X, y: Y, s, vx: (Math.random() - .5)*5, vy: -Math.random()*4, a: 0, va: (Math.random() - .5)*.25}); if (!raf) raf = requestAnimationFrame(fall); };
+  const ov = document.createElement('canvas'); ov.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none'; P.append(ov); const o = ov.getContext('2d'); let falling = [];
+  const fall = () => { if (ov.width !== W){ ov.width = W; ov.height = H; } o.clearRect(0, 0, W, H); for (const p of falling){ p.vy += .42; p.x += p.vx + Math.sin(p.a*3)*1.2; p.y += p.vy; p.a += p.va; o.save(); o.translate(p.x, p.y); o.rotate(p.a); o.scale(1, .65 + .35*Math.cos(p.a*4)); o.drawImage(p.e, -p.s, -p.s); o.restore(); } falling = falling.filter(p => p.y < H + p.s*2); raf = falling.length ? requestAnimationFrame(fall) : 0; };
+  const check = () => { const q = gone/grid.length; li.forEach((g, i) => { if (q > .52*(i + .5)/li.length && !g.classList.contains('on')){ g.classList.add('on'); click(.14, 1.5); } }); if (q > .12) P.classList.add('su'); if (q > .52) end(); };
+  const end = async () => { if (done) return; done = true; tear(1); play('tear3', 1, .85, .12); buzz(30); li.forEach(g => g.classList.add('on')); prev = null;
+    if (!reduce) for (let i = 0; i < 26; i++) scrap(Math.random()*W, Math.random()*H, 26 + Math.random()*34);
+    x.clearRect(0, 0, W, H); P.classList.add('su', 'via'); snowy(.5, .9); document.documentElement.classList.remove('lock'); };
+  paint(); addEventListener('resize', () => { if (!done && (P.clientWidth !== W || Math.abs(P.clientHeight - H) > 120)) paint(); });
+  c.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
+  let mv = 0; c.addEventListener('pointerdown', e => { if (done) return; A(); prev = [e.offsetX, e.offsetY]; mv = 0; dist = 0; c.setPointerCapture(e.pointerId); tear(.35); });
+  c.addEventListener('pointermove', e => { if (!prev || done) return; const r = c.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top, d = Math.hypot(X - prev[0], Y - prev[1]); if (d < 5) return; mv += d; dist += d; rip(...prev, X, Y, 30); prev = [X, Y];
+    if (e.timeStamp - lastS > 170){ lastS = e.timeStamp; tear(Math.min(1, .45 + d/60)); buzz(6); } if (dist > 95 && !reduce){ dist = 0; scrap(X, Y, 20 + Math.random()*16); } check(); });
+  /* anche un tocco strappa: una striscia intera */
+  const strip = () => { if (done) return; const y = H*(.14 + .18*(taps++ % 5)); rip(-20, y + (Math.random() - .5)*60, W + 20, y + (Math.random() - .5)*60, H*.075); tear(1); if (!reduce) for (let i = 0; i < 4; i++) scrap(W*(i + .5)/4, y, 28); check(); if (taps >= 5) end(); };
+  c.addEventListener('pointerup', () => { if (prev && mv < 8) strip(); prev = null; }); c.addEventListener('pointercancel', () => prev = null);
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); A(); strip(); } }); }
+const PILA = '<svg viewBox="0 0 120 134"><g transform="translate(62 132)"><path fill="#b8702c" d="M-28-34c-9-30 65-30 56 0z"/><path fill="#d9954a" d="M-24-37c-3-20 42-24 45-2z"/><ellipse cy="-52" rx="13" ry="5" fill="#fff"/><path fill="#6a2f16" d="M-30-37h60l-3 37h-54z"/><path fill="#8a4526" d="M-26-35h5l1 35h-5zM-14-35h5v35h-5zM-2-35h5v35h-5zM10-35h5l-1 35h-5zM21-35h5l-2 35h-5z"/><path fill="#f5c23e" d="M-29-23h58l-1 9h-56z"/></g><g transform="translate(56 95)"><path fill="#b8702c" d="M-28-34c-9-30 65-30 56 0z"/><path fill="#d9954a" d="M-24-37c-3-20 42-24 45-2z"/><ellipse cy="-52" rx="13" ry="5" fill="#fff"/><path fill="#6a2f16" d="M-30-37h60l-3 37h-54z"/><path fill="#8a4526" d="M-26-35h5l1 35h-5zM-14-35h5v35h-5zM-2-35h5v35h-5zM10-35h5l-1 35h-5zM21-35h5l-2 35h-5z"/><path fill="#f5c23e" d="M-29-23h58l-1 9h-56z"/></g><g transform="translate(64 58)"><path fill="#b8702c" d="M-28-34c-9-30 65-30 56 0z"/><path fill="#d9954a" d="M-24-37c-3-20 42-24 45-2z"/><ellipse cy="-52" rx="13" ry="5" fill="#fff"/><path fill="#6a2f16" d="M-30-37h60l-3 37h-54z"/><path fill="#8a4526" d="M-26-35h5l1 35h-5zM-14-35h5v35h-5zM-2-35h5v35h-5zM10-35h5l-1 35h-5zM21-35h5l-2 35h-5z"/><path fill="#f5c23e" d="M-29-23h58l-1 9h-56z"/></g></svg>';
+{ let vivo = 0;
+  GIOCHI.push({id: 'panettoni', nome: 'La pila di panettoni', monta(el, api){ const io = ++vivo; el.style.background = '#f3ab94'; let punti = 0, meglio = 0, ultimo = '', record = +(store.get('panettoni') || 0) || 0;
+    el.innerHTML = `<style>#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+#campo.play #cv{touch-action:none}
+#num{position:absolute;top:16px;left:0;right:0;pointer-events:none;color:#fff}
+#num b{font:400 64px/1 Limelight,serif;display:block}#num span{font-size:20px}
+.pbx{position:relative;z-index:2;background:var(--paper);border-radius:14px;padding:26px 24px 20px;width:min(86vw,420px)}
+.pbx h2{font-size:clamp(34px,9.6vw,48px);margin-bottom:.35em}.pbx p{margin-bottom:1em}.pbx .txt{display:block;margin:4px auto 0}</style><canvas id="cv" tabindex="0" role="button" aria-label="Lascia cadere il panettone"></canvas>
+  <div id="num" hidden><b id="n">0</b><span id="gsay" aria-live="polite">Tocca per lasciarlo andare</span></div>
+  <div class="pbx" id="box"><h2 id="bt">La pila di panettoni</h2><p id="bp">Tocca lo schermo quando il panettone è sopra la pila. Con dieci si arriva in cima all’albero.</p>
+    <button class="go" id="play">Si comincia</button><button class="txt" id="v2" hidden>Mi tengo questo</button></div>`;
+ const c = $('cv'), x = c.getContext('2d'), S = el, GOAL = 10; let W = 0, H = 0, pw, ph, st = [], cur = null, state = 'idle', cam = 0, t = 0, last = 0, tries = 0, flash = 0, vis = false;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = S.clientWidth; H = S.clientHeight; if (!W) return; c.width = W*d; c.height = H*d; x.setTransform(d, 0, 0, d, 0, 0); pw = Math.min(150, W*.33, H*.2); ph = pw*.62; if (!st.length) base(); };
+  const ground = () => H - Math.max(46, H*.09), base = () => { st = [{x: 0, s: 0}]; cam = 0; };
+  const pan = (X, Y, a = 0, big = 1) => { const w = pw*big, h = w*.62; x.save(); x.translate(X, Y); x.rotate(a);
+    x.fillStyle = '#b8702c'; x.beginPath(); x.moveTo(-w*.47, -h*.9); x.bezierCurveTo(-w*.62, -h*1.7, w*.62, -h*1.7, w*.47, -h*.9); x.fill();
+    x.fillStyle = '#d9954a'; x.beginPath(); x.moveTo(-w*.4, -h*.98); x.bezierCurveTo(-w*.44, -h*1.52, w*.3, -h*1.62, w*.36, -h*1.05); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.ellipse(0, -h*1.38, w*.22, h*.12, 0, 0, 7); x.fill(); x.fillStyle = '#6b3410'; for (const [u, v] of [[-.3, 1.12], [-.12, 1.2], [.1, 1.12], [.28, 1.2], [.02, 1.02]]){ x.beginPath(); x.ellipse(w*u, -h*v, w*.028, w*.022, 0, 0, 7); x.fill(); }
+    x.fillStyle = '#6a2f16'; x.beginPath(); x.moveTo(-w*.5, -h*.98); for (let i = 0; i <= 12; i++) x.lineTo(-w*.5 + w*i/12, -h*(i % 2 ? .92 : 1)); x.lineTo(w*.46, 0); x.lineTo(-w*.46, 0); x.fill(); x.fillStyle = '#8a4526'; for (let i = 0; i < 6; i++){ const u = -.46 + i*.165; x.beginPath(); x.moveTo(w*u, -h*.93); x.lineTo(w*(u + .07), -h*.93); x.lineTo(w*(u*.94 + .06), 0); x.lineTo(w*u*.94, 0); x.fill(); }
+    x.fillStyle = '#f5c23e'; x.fillRect(-w*.475, -h*.58, w*.95, h*.2); x.restore(); };
+  const lean = i => Math.sin(t*1.15)*Math.min(1, st.length/14)*pw*.3*Math.pow(i/Math.max(6, st.length), 1.6);
+  const topY = () => ground() - (st.length - 1)*ph;
+  const sway = () => { const n = st.length - 1, sp = Math.min(3.1, 1.55 + n*.075), am = Math.min(W/2 - pw*.5, 230); return Math.sin(t*sp + (cur?.f || 0))*am; };
+  const next = () => { cur = {f: Math.random()*6, m: 'hang'}; };
+  const begin = () => { base(); punti = 0; state = 'play'; $('n').textContent = 0; $('num').hidden = false; $('box').hidden = true; S.classList.add('play'); $('gsay').textContent = 'Tocca per lasciarlo andare'; next(); c.focus({preventScroll: true}); };
+  const dropIt = () => { if (state !== 'play' || !cur || cur.m !== 'hang') return; cur = {m: 'fall', x: sway(), y: cam + hangY(), v: 0, a: 0}; play('creak' + any(5), .5, 1.2); };
+  const hangY = () => 112 + ph*1.5;   /* sullo schermo */
+  const over = () => { if (io !== vivo) return; state = 'over'; tries++; S.classList.remove('play'); const n = punti, best = n > record; if (best){ record = n; store.set('panettoni', n); }
+    $('num').hidden = true; $('box').hidden = false; $('bt').textContent = n === 1 ? 'Un panettone' : n ? n + ' panettoni' : 'Tutto per terra';
+    $('bp').textContent = n >= 20 ? 'Venti e oltre. Da raccontare in giro.' : n >= GOAL ? 'In cima all’albero ci siamo arrivati. Vediamo chi fa di più.' : n >= 6 ? 'Mancava poco alla punta dell’albero.' : n >= 3 ? 'Come inizio va bene. Un altro giro?' : 'Capita. Il primo serve a prendere le misure.';
+    if (n < GOAL && best && tries > 1) $('bp').textContent += ' Però è il tuo record.';
+    $('play').textContent = 'Riprova'; ultimo = $('bp').textContent; meglio = Math.max(meglio, n); $('v2').hidden = !meglio; };
+  const crash = () => { state = 'crash'; knock(.7, .8); st.forEach((p, i) => { if (i){ p.X = p.x + lean(i); p.Y = ground() - (i - 1)*ph; p.vx = (Math.random() - .5)*3 + Math.sign(cur.x - p.x || 1)*i*.12; p.vy = -Math.random()*3; p.va = (Math.random() - .5)*.12; p.a = 0; } }); [.12, .3, .42, .6, .85].forEach((d, i) => play(i % 2 ? 'puff' : 'snow' + any(3), .8 - i*.1, about(.95, .15), d)); buzz([30, 40, 30]); setTimeout(over, reduce ? 0 : 1300); };
+  const land = () => { const n = st.length, pr = n === 1 ? null : st[n - 1], ref = pr ? pr.x + lean(n - 1) : 0, d = cur.x - ref; if (pr && Math.abs(d) > pw*.46){ crash(); return true; }
+    const ok = pr && Math.abs(d) < pw*.075; st.push({x: pr ? (ok ? pr.x : cur.x - lean(n - 1)) : cur.x*.0 + Math.max(-W*.12, Math.min(W*.12, cur.x)), s: 1}); punti++; $('n').textContent = punti; puff(.95); snowy(.25); buzz(12); flash = ok ? 1 : 0;
+    if (punti === GOAL){ $('gsay').textContent = 'In cima! Adesso fin dove si arriva?'; [523.25, 659.25, 783.99].forEach((f, i) => ac && tine(f, i*.09, .22)); } else if (punti < GOAL) $('gsay').textContent = ok ? 'Preciso' : pr && Math.abs(d) > pw*.3 ? 'Per un pelo' : punti === 1 ? 'Ora un altro sopra' : GOAL - punti === 1 ? 'Ne manca uno alla punta' : ''; else $('gsay').textContent = ok ? 'Preciso' : ''; next(); return false; };
+  const lerp = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v)*Math.max(0, Math.min(1, k))));
+  const flakes = Array.from({length: 26}, () => [Math.random(), Math.random(), Math.random()*1.6 + .8]);
+  const draw = () => { const hgt = -cam/ph, k = hgt/16, g = ground(); x.fillStyle = `rgb(${k < .5 ? lerp([243, 171, 148], [150, 74, 104], k*2) : lerp([150, 74, 104], [28, 52, 84], k*2 - 1)})`; x.fillRect(0, 0, W, H);
+    if (k > .3){ x.fillStyle = `rgba(255,243,214,${Math.min(1, (k - .3)*1.6)})`; for (const [a, b, r] of flakes){ x.beginPath(); x.arc(a*W, b*H, r, 0, 7); x.fill(); } }
+    const Y = y => y - cam;
+    x.fillStyle = '#fff3d6'; x.beginPath(); x.arc(W*.8, Y(g - ph*17), pw*.36, 0, 7); x.fill();
+    /* l'albero sfondo: la stella sta all'altezza del decimo panettone */
+    const tx = W*.5, tt = g - ph*GOAL - ph*.5, th = g - tt, half = Math.min(W*.47, th*.36); x.fillStyle = '#2f7d5b'; for (let i = 0; i < 6; i++){ const y0 = tt + th*i*.135, y1 = y0 + th*.3, w = half*(.34 + i*.132); x.beginPath(); x.moveTo(tx, Y(y0)); x.lineTo(tx + w, Y(Math.min(y1, g))); x.lineTo(tx - w, Y(Math.min(y1, g))); x.fill(); }
+    const cb = ['#d8342b', '#f5c23e', '#fff3d6']; for (let i = 0; i < 14; i++){ const f = (i + 1)/15.5, yy = tt + th*(.1 + f*.86), ww = half*(.12 + f*.72); x.fillStyle = cb[i % 3]; x.beginPath(); x.arc(tx + (i % 2 ? 1 : -1)*ww*(.62 + (i % 3)*.16), Y(yy), pw*.075, 0, 7); x.fill(); }
+    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(0, Y(g) - 4); x.quadraticCurveTo(W*.25, Y(g) - 24, W*.5, Y(g)); x.quadraticCurveTo(W*.75, Y(g) + 12, W, Y(g) - 12); x.lineTo(W, H + 400); x.lineTo(0, H + 400); x.fill();
+    x.fillStyle = '#8a4f1d'; x.fillRect(W/2 - pw*.95, Y(g) - 2, pw*1.9, 12); x.fillRect(W/2 - pw*.75, Y(g) + 10, 10, 30); x.fillRect(W/2 + pw*.75 - 10, Y(g) + 10, 10, 30);
+    st.forEach((p, i) => { if (!i) return; if (p.X !== undefined && state !== 'play') pan(W/2 + p.X, Y(p.Y), p.a); else { const yy = Y(g - (i - 1)*ph); if (yy < H + ph*2) pan(W/2 + p.x + lean(i), yy, lean(i)/pw*.12, 1); } });
+    x.fillStyle = '#f5c23e'; star(x, tx, Y(tt - 6), pw*.3*(state === 'play' && punti >= GOAL ? 1.15 + Math.sin(t*5)*.08 : 1));
+    if (cur && state === 'play' && cur.m === 'hang'){ const X = W/2 + sway(), yy = hangY(); x.strokeStyle = '#fff3d6'; x.lineWidth = 4; x.beginPath(); x.moveTo(W/2 + sway()*.25, -10); x.lineTo(X, yy - ph*1.45); x.stroke(); pan(X, yy, -Math.cos(t*1.8)*.05); x.strokeStyle = '#d8342b'; x.lineWidth = 6; x.beginPath(); x.arc(X, yy - ph*1.45, 8, 0, 7); x.stroke(); }
+    else if (cur && cur.m === 'fall') pan(W/2 + cur.x, Y(cur.y), cur.a);
+    if (flash > 0 && st.length > 1){ x.strokeStyle = `rgba(255,243,214,${flash})`; x.lineWidth = 5; const p = st[st.length - 1]; x.beginPath(); x.ellipse(W/2 + p.x + lean(st.length - 1), Y(g - (st.length - 2)*ph), pw*(.6 + (1 - flash)*.5), 12, 0, 0, 7); x.stroke(); } };
+  const tick = n => { if (io !== vivo) return; requestAnimationFrame(tick); const dt = Math.min(.034, (n - last)/1000 || 0); last = n; if (!vis || !W) return; t += dt; flash = Math.max(0, flash - dt*2.2);
+    if (cur && cur.m === 'fall'){ cur.v += H*3.1*dt; cur.y += cur.v*dt; if (state === 'play' && cur.y >= topY()){ cur.y = topY(); land(); } else if (state !== 'play'){ cur.a += .1; cur.x += Math.sign(cur.x || 1)*2; } }
+    if (state === 'crash') st.forEach((p, i) => { if (i){ p.vy += .5; p.X += p.vx; p.Y += p.vy; p.a += p.va; if (p.Y > ground() + ph*.2 && p.vy > 0){ p.Y = ground() + ph*.2; p.vy *= -.25; p.vx *= .7; p.va *= .5; } } });
+    const want = state === 'crash' || state === 'over' ? 0 : Math.min(0, topY() - H*.66); cam += (want - cam)*Math.min(1, dt*(state === 'play' ? 5 : 3)); draw(); };
+  vis = true; size(); const rs = () => io === vivo ? size() : removeEventListener('resize', rs); addEventListener('resize', rs); requestAnimationFrame(tick);
+  c.addEventListener('pointerdown', () => { if (state === 'play'){ A(); dropIt(); } }); c.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && state === 'play'){ e.preventDefault(); dropIt(); } });
+  $('play').onclick = () => { A(); knock(.5, 1.2); begin(); }; $('v2').onclick = () => { tap(); const q = meglio === 1 ? 'un panettone' : meglio + ' panettoni'; api.fine({svg: PILA, small: 'La tua pila', titolo: q[0].toUpperCase() + q.slice(1), testo: record > meglio ? 'Record su questo telefono: ' + record + '.' : meglio >= 10 ? 'In cima all’albero non arrivano in tanti.' : 'La punta dell’albero è a dieci.', wa: `Ho impilato ${q}.`, coda: 'Chi fa di più?'}); };
+  window.__pila = () => ({state, hang: cur?.m === 'hang', d: cur && st.length > 1 ? sway() - st[st.length - 1].x - lean(st.length - 1) : sway(), pw, n: punti});   }, smonta(){ vivo++; $('campo').classList.remove('play'); }}); }
+/* ---------- 4. che addobbo sei? ---------- */
+/* chi ha piu' punti vince; i pareggi si sorteggiano */
+const addobbo = scelte => { const p = {}; Object.keys(FRASI.addobbi).forEach(k => p[k] = 0); scelte.flat().forEach(k => p[k]++); const m = Math.max(...Object.values(p)), c = Object.keys(p).filter(k => p[k] === m); return c[rnd(c.length)]; };
+{ let vivo = 0;
+  GIOCHI.push({id: 'addobbo', nome: 'Che addobbo sei?', monta(el, api){
+    const io = ++vivo, ok = () => io === vivo; el.style.background = '#14402f'; el.style.color = '#fff3d6';
+    el.innerHTML = `<style>.rm{position:absolute;left:0;right:0;top:0;height:92px;pointer-events:none}.rm svg{width:100%;height:100%;overflow:visible}.qz{width:min(100%,520px);margin-top:34px}.qz h2{min-height:2.05em;display:grid;place-content:center;font-size:clamp(28px,min(8vw,5.6svh),44px)}.qz .r{display:grid;gap:10px;margin-top:16px}.qz .r button{min-height:56px;padding:12px 16px 9px;border:0;border-radius:12px;font-weight:400;font-size:20px;line-height:1.15;background:#fff3d6;color:#6a0d2e;transition:transform .2s,background .2s,opacity .3s}.qz .r button.si{background:#f5c23e;transform:scale(1.03)}.qz .r.chiuso button:not(.si){opacity:.35}.pal{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform:translateY(-60px)}.pal.on{transform:none}</style>
+    <div class="rm"><svg viewBox="0 0 390 92" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path d="M-400 6C0 26 390 26 790 4" stroke="#8a4f1d" stroke-width="7" fill="none"/><path d="${Array.from({length: 60}, (_, i) => { const x = -300 + i*17, y = 20 - Math.abs(x - 195)*.02; return `M${x} ${y}l-9-15M${x} ${y}l-7 16`; }).join('')}" stroke="#2f7d5b" stroke-width="6" stroke-linecap="round"/>${[95, 195, 295].map((x, i) => `<g class="pal"><path d="M${x} 20v18" stroke="#f5c23e" stroke-width="2"/><circle cx="${x}" cy="56" r="19" fill="${['#d8342b', '#f5c23e', '#fff3d6'][i]}"/><path d="M${x - 11} 50c2-5 5-7 9-8" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/></g>`).join('')}</svg></div><div class="qz" aria-live="polite"></div>`;
+    const qz = el.querySelector('.qz'), pal = [...el.querySelectorAll('.pal')];
+    const test = async () => { pal.forEach(p => p.classList.remove('on')); const dom = pesca('domande', 3, FRASI.domande.length).map(i => FRASI.domande[i]), sc = [];
+      for (let q = 0; q < 3; q++){ const [d, ris] = dom[q], rr = mix(ris); qz.innerHTML = `<h2>${d}</h2><div class="r">${rr.map(r => `<button>${r[0]}</button>`).join('')}</div>`; const bs = [...qz.querySelectorAll('button')], i = await new Promise(r => bs.forEach((b, i) => b.onclick = () => r(i))); if (!ok()) return; A(); bs.forEach(b => b.onclick = null); bs[i].classList.add('si'); qz.querySelector('.r').classList.add('chiuso'); knock(.5, 1.25); pal[q].classList.add('on'); play('creak' + any(5), .3, 1.4, .1); if (ac) tine([523.25, 659.25, 783.99][q], .12, .2); sc.push(rr[i].slice(1)); await sleep(620); if (!ok()) return; }
+      qz.innerHTML = '<h2>Guardiamo nella scatola…</h2>'; play('fabric', .7, .9); knock(.3, 1.5, .35); knock(.25, 1.7, .6); await sleep(1200); if (!ok()) return;
+      const k = addobbo(sc), [nome, fr] = FRASI.addobbi[k], t = una('add-' + k, fr); snowy(.3, 1.4); if (await api.esito({svg: addo(k), small: 'Il tuo addobbo è', titolo: nome[0].toUpperCase() + nome.slice(1), testo: t, si: 'Sì, sono io', no: 'No, rifacciamo', dondola: true})){ if (ok()) api.fine({svg: addo(k), small: 'Sull’albero sei', titolo: nome[0].toUpperCase() + nome.slice(1), testo: t, wa: `Sull'albero di Natale io sono ${nome}. ${t}`, coda: 'E voi che addobbo siete?'}); } else if (ok()) test(); };
+    test(); }, smonta(){ vivo++; }}); }
+
+/* ---------- 2. la palla di neve ---------- */
+{ let stop = () => {};
+  GIOCHI.push({id: 'palla', nome: 'La palla di neve', monta(el, api){
+    el.style.background = '#c3272f'; el.style.color = '#fff3d6';
+    el.innerHTML = `<style>.pn{position:relative;width:min(84vw,430px,58svh);aspect-ratio:1/1.13;margin:8px auto 0;touch-action:none;cursor:grab;border-radius:40px}.pn svg,.pn canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.pn .fr{position:absolute;left:14%;right:14%;top:17%;height:44%;display:grid;place-items:center;font:400 clamp(18px,min(5.5vw,3.7svh),29px)/1.18 Limelight,serif;color:#fff3d6;opacity:0;transition:opacity 1.1s;text-wrap:balance;pointer-events:none}.pn.letta .fr{opacity:1}.pn .sf{transition:opacity .9s}.pn.letta .sf{opacity:.25}</style>
+    <h2>Che 2027 sarà?</h2><p class="say" aria-live="polite">Scuoti la palla di neve</p>
+    <div class="pn" tabindex="0" role="button" aria-label="Scuoti la palla di neve"><svg viewBox="0 0 300 339"><defs><clipPath id="vtr"><circle cx="150" cy="146" r="137"/></clipPath></defs><circle cx="150" cy="146" r="143" fill="#fff3d6"/><g clip-path="url(#vtr)"><path fill="#14402f" d="M0 0h300v300H0z"/><g class="sf"><circle cx="222" cy="66" r="19" fill="#f5c23e"/><path fill="#2f7d5b" d="M88 92 132 160h-20l36 50H28l36-50H44z"/><path fill="#fff" d="m88 92 21 33c-8 8-13-2-21 6-8-8-13 2-21-6z"/><path fill="#8a4f1d" d="M80 208h16v24H80z"/><path fill="#d8342b" d="M176 172h74v64h-74z"/><path fill="#fff" d="m166 178 47-42 47 42c-8 8-16-2-24 3-10 7-14-4-24 2-8 5-14-6-23 0-8 4-16 3-23-5z"/><path fill="#f5c23e" d="M188 192h18v18h-18zM222 192h18v18h-18z"/></g><path fill="#fff" d="M0 226c60-20 110-8 160 0s90 6 140-10v90H0z"/></g></svg><canvas></canvas><div class="fr"></div><svg viewBox="0 0 300 339"><circle cx="150" cy="146" r="140" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6"/><path d="M44 104c12-32 32-52 58-64" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="10" stroke-linecap="round"/><path fill="#8a4f1d" d="M66 262h168l26 62c2 8-4 13-12 13H52c-8 0-14-5-12-13z"/><path fill="#b8702c" d="M66 262h168l7 16H59z"/><rect x="100" y="290" width="100" height="30" rx="5" fill="#f5c23e"/><text x="150" y="313" text-anchor="middle" font-family="Limelight" font-size="23" fill="#6a0d2e">2027</text></svg></div><div class="piede"></div>`;
+    const pn = el.querySelector('.pn'), cv = pn.querySelector('canvas'), x = cv.getContext('2d'), say = el.querySelector('.say'), fr = pn.querySelector('.fr'), piede = el.querySelector('.piede');
+    let W, R, cx, cy, raf, on = true, en = 0, tot = 0, stato = 'fermo', quiete = 0, ox = 0, oy = 0, vx = 0, vy = 0, pr = null, mv = 0, lastS = 0, last = 0, auto = 0, frase = '';
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = pn.clientWidth; cv.width = W*d; cv.height = pn.clientHeight*d; x.setTransform(d, 0, 0, d, 0, 0); R = W*.45; cx = W/2; cy = W*146/300; }; size();
+    const suolo = X => cy + W*(.262 + .02*Math.sin(X/W*7)), P = Array.from({length: 300}, () => { const a = Math.random()*6.28, r = Math.sqrt(Math.random())*R*.9, X = cx + Math.cos(a)*r; return {x: X, y: suolo(X) + Math.random()*12, vx: 0, vy: 0, r: Math.random()*2 + 1.1, giu: true, k: Math.random()*6.28}; });
+    const spinta = (ax, ay) => { const f = Math.min(34, Math.hypot(ax, ay)); if (f < 2) return; if (stato === 'letta') return; en = Math.min(1, en + f/260); tot += f; quiete = 0; if (stato !== 'mosso'){ stato = 'mosso'; piede.innerHTML = ''; }
+      for (const p of P) if (Math.random() < .12 + f/40){ p.giu = false; p.vx += -ax*.28 + (Math.random() - .5)*f*.45; p.vy += -ay*.28 - Math.random()*f*.32; }
+      const n = performance.now(); if (n - lastS > 190){ lastS = n; snowy(Math.min(1, .35 + f/40), 1.35); buzz(6); } if (tot > 420 && say.dataset.f !== '1'){ say.dataset.f = '1'; say.textContent = 'Adesso lasciala ferma'; } };
+    const leggi = async () => { stato = 'letta'; frase = una('previsioni', FRASI.previsioni); fr.textContent = frase; pn.classList.add('letta'); say.textContent = 'Nel 2027…'; if (ac) [659.25, 783.99].forEach((f, i) => tine(f, i*.14, .16)); await sleep(1100); if (!on) return;
+      if (await scelta(piede, 'Mi va bene', 'Scuoti ancora')){ if (on) api.fine({small: 'Nel 2027', titolo: frase, testo: '', wa: 'La palla di neve dice che nel 2027 ' + min(frase)}); } else { pn.classList.remove('letta'); piede.innerHTML = ''; tot = 0; say.dataset.f = ''; say.textContent = 'Scuoti più forte, stavolta'; stato = 'fermo'; pn.focus({preventScroll: true}); } };
+    const tick = n => { if (!on) return; raf = requestAnimationFrame(tick); const dt = Math.min(.033, (n - last)/1000 || 0), q = dt*60; last = n;
+      if (auto > 0){ auto -= dt; const a = Math.sin(n/52)*17; ox = a; spinta(a*.9, Math.cos(n/70)*9); if (auto <= 0) ox = 0; } else if (!pr){ vx = (vx - ox*.12)*.8; vy = (vy - oy*.12)*.8; ox += vx*q; oy += vy*q; } pn.style.transform = `translate(${ox}px,${oy}px) rotate(${ox*.12}deg)`; en *= Math.pow(.985, q); let su = 0; x.clearRect(0, 0, W, W*1.2); x.fillStyle = '#fff'; x.beginPath();
+      for (const p of P){ if (!p.giu){ p.k += .05*q; p.vx += (Math.sin(p.k) + Math.sin(p.y*.03 + n*.002)*en*1.4)*.05*q; p.vy += .045*q; const dr = Math.pow(.955, q); p.vx *= dr; p.vy *= dr; p.x += p.vx*q; p.y += p.vy*q; const dx = p.x - cx, dy = p.y - cy, D = Math.hypot(dx, dy); if (D > R - 3){ const u = dx/D, w = dy/D, s = p.vx*u + p.vy*w; p.x = cx + u*(R - 3); p.y = cy + w*(R - 3); if (s > 0){ p.vx -= 1.6*s*u; p.vy -= 1.6*s*w; } } if (p.y >= suolo(p.x) && p.vy > -.2){ p.y = suolo(p.x) + Math.random()*10; p.giu = true; p.vx = p.vy = 0; } else su++; } x.moveTo(p.x + p.r, p.y); x.arc(p.x, p.y, p.r, 0, 6.3); } x.fill();
+      if (stato === 'mosso' && !pr && auto <= 0){ quiete += dt; if (tot < 420 && quiete > 1.6 && su < 60){ stato = 'fermo'; say.textContent = 'Un po’ di più, dai'; } else if (tot >= 420 && (su < 45 || quiete > 5.5)) leggi(); } };
+    pn.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
+    pn.addEventListener('pointerdown', e => { A(); if (stato === 'letta') return; pr = [e.clientX, e.clientY]; mv = 0; pn.setPointerCapture(e.pointerId); snowy(.3, 1.4); });
+    pn.addEventListener('pointermove', e => { if (!pr) return; const dx = e.clientX - pr[0], dy = e.clientY - pr[1]; pr = [e.clientX, e.clientY]; mv += Math.hypot(dx, dy); ox = Math.max(-46, Math.min(46, ox + dx*.7)); oy = Math.max(-24, Math.min(24, oy + dy*.5)); spinta(dx, dy); });
+    const su = () => { if (!pr) return; pr = null; knock(.35, .9); if (mv < 8) scossa(); }; pn.addEventListener('pointerup', su); pn.addEventListener('pointercancel', su);
+    const scossa = () => { if (stato !== 'letta' && auto <= 0) auto = .75; }; pn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); A(); scossa(); } });
+    const mot = e => { const a = e.acceleration; if (a && Math.hypot(a.x || 0, a.y || 0) > 6) spinta(-(a.x || 0)*1.3, (a.y || 0)*1.3); }; if (window.DeviceMotionEvent && !DeviceMotionEvent.requestPermission) addEventListener('devicemotion', mot); addEventListener('resize', size); raf = requestAnimationFrame(tick);
+    stop = () => { on = false; cancelAnimationFrame(raf); removeEventListener('devicemotion', mot); removeEventListener('resize', size); }; }, smonta(){ stop(); }}); }
+
+/* ---------- 1. tre pacchi ---------- */
+{ let vivo = 0;
+  const box = `<svg viewBox="0 0 120 130" aria-hidden="true"><path fill="#c3272f" d="M10 48h100v78H10z"/><path fill="#a81f22" d="M10 48h100v10H10z"/><path fill="#f5c23e" d="M50 48h20v78H50z"/><g class="cop"><path fill="#d8342b" d="M3 28h114v24H3z"/><path fill="#f5c23e" d="M50 28h20v24H50z"/><path fill="#f5c23e" d="M60 30C34 34 18 22 26 10 36-2 56 10 60 28 64 10 84-2 94 10c8 12-8 24-34 20z"/><path fill="#d99e1c" d="M56 28c-14 0-24-6-21-12 5-5 17 2 21 12zM64 28c14 0 24-6 21-12-5-5-17 2-21 12z"/></g></svg>`;
+  GIOCHI.push({id: 'pacchi', nome: 'I tre pacchi', monta(el, api){
+    const io = ++vivo, ok = () => io === vivo; el.style.background = '#bfe0e6';
+    el.innerHTML = `<style>.tp+.piede{display:none}.say{min-height:2.7em}.tp{position:relative;width:min(100%,640px,86svh);height:clamp(230px,46svh,380px);margin:10px auto 0}.tp::after{content:"";position:absolute;left:3%;right:3%;bottom:0;height:12px;border-radius:6px;background:#8a4f1d}
+    .pk{position:absolute;left:36%;bottom:12px;width:28%;padding:0;border:0;background:none;border-radius:8px}.pk svg{display:block;width:100%;position:relative;overflow:visible}.pk .cop{transition:transform .45s cubic-bezier(.3,1.4,.5,1);transform-origin:112px 50px}.pk.su .cop{transform:translate(24px,-84px) rotate(38deg)}
+    .pk .dn{position:absolute;left:15%;width:70%;bottom:8%;transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform:translateY(0) scale(.7)}.pk .dn.nas{visibility:hidden}.pk.su .dn{transform:translateY(-84%) scale(.95)}.tp.scegli .pk{animation:inv 1.6s ease-in-out infinite}.tp.scegli .pk:nth-child(2){animation-delay:.15s}.tp.scegli .pk:nth-child(3){animation-delay:.3s}@keyframes inv{12%{margin-bottom:10px}24%{margin-bottom:0}}</style>
+    <h2>I tre pacchi</h2><p class="say" aria-live="polite">Il regalo è qui. Non perderlo d’occhio.</p><div class="tp"></div><div class="piede"></div>`;
+    const tp = el.querySelector('.tp'), say = el.querySelector('.say'), piede = el.querySelector('.piede'); let giro = 0;
+    const partita = async () => { giro++; piede.innerHTML = ''; tp.classList.remove('scegli'); const doni = pesca('regali', 3, FRASI.regali.length).map(i => FRASI.regali[i]), giusto = rnd(3), pos = [0, 1, 2]; let pronto = false;
+      tp.innerHTML = doni.map((d, i) => `<button class="pk" aria-label="Pacco"><span class="dn nas">${ico(d[0], 'style="width:100%"')}</span>${box}</button>`).join(''); const pk = [...tp.children], px = p => (p - 1)*pk[0].offsetWidth*1.17; pk.forEach((b, i) => b.style.transform = `translateX(${px(i)}px)`);
+      const apri = i => { pk[i].querySelector('.dn').classList.remove('nas'); pk[i].classList.add('su'); play('pull' + any(2), .5, 1.3); play('tear2', .2, 1.3, .08); };
+      say.textContent = giro > 1 ? 'Occhio a questo.' : 'Il regalo è qui. Non perderlo d’occhio.'; await sleep(700); if (!ok()) return; apri(giusto); await sleep(1300); if (!ok()) return; pk[giusto].classList.remove('su'); knock(.6, 1.1); await sleep(450); if (!ok()) return; pk[giusto].querySelector('.dn').classList.add('nas'); say.textContent = 'Si mescola…';
+      const n = 6 + rnd(2); let prima = ''; for (let k = 0; k < n; k++){ let a, b; do { a = rnd(3); b = (a + 1 + rnd(2)) % 3; } while ([a, b].sort().join() === prima && rnd(4)); prima = [a, b].sort().join(); const da = [pos[a], pos[b]], T = Math.max(330, 560 - k*36), alto = pk[0].offsetWidth*.42;
+        const muovi = (e, x0, x1, s) => { e.style.zIndex = s > 0 ? 3 : 1; return e.animate([{transform: `translateX(${px(x0)}px)`}, {transform: `translate(${(px(x0) + px(x1))/2}px,${s > 0 ? alto*.18 : -alto}px) scale(${s > 0 ? 1.07 : .86})`, easing: 'ease-out'}, {transform: `translateX(${px(x1)}px)`}], {duration: T, easing: 'ease-in'}); };
+        play('fabric', .55, 1.5 + k*.05); muovi(pk[a], da[0], da[1], 1); muovi(pk[b], da[1], da[0], -1); [pos[a], pos[b]] = [da[1], da[0]]; pk[a].style.transform = `translateX(${px(pos[a])}px)`; pk[b].style.transform = `translateX(${px(pos[b])}px)`; await new Promise(r => setTimeout(r, T + 60)); if (!ok()) return; knock(.22, 1.4); }
+      pronto = true; tp.classList.add('scegli'); say.textContent = 'Dov’è finito?'; window.__pk = {giusto, pos: [...pos]};
+      pk.forEach((b, i) => { b.setAttribute('aria-label', 'Pacco ' + ['a sinistra', 'al centro', 'a destra'][pos[i]]); b.onclick = async () => { if (!pronto) return; pronto = false; A(); tp.classList.remove('scegli'); buzz(12); apri(i); const preso = i === giusto, d = doni[i]; say.textContent = preso ? 'Eccolo!' : 'Non era questo. Però qualcosa c’è.'; if (preso) [523.25, 659.25, 783.99].forEach((f, k) => ac && tine(f, .2 + k*.09, .2)); await sleep(1000); if (!ok()) return;
+        el.querySelector('.tp').style.pointerEvents = 'none'; const t = await api.esito({svg: ico(d[0]), small: preso ? 'Nel pacco giusto' : 'Nel pacco sbagliato', titolo: d[1], testo: d[2], si: 'Lo tengo', no: preso ? 'Provo ad averne un altro' : 'Ci riprovo'}); tp.style.pointerEvents = ''; if (!ok()) return;
+        if (t) api.fine({svg: ico(d[0]), small: 'Nel pacco c’era', titolo: d[1], testo: d[2], wa: `Nel mio pacco c'era: ${d[1].toLowerCase()}. ${d[2]}`}); else partita(); }; }); };
+    partita(); }, smonta(){ vivo++; }}); }
+
+/* ---------- 3. il vetro ghiacciato ---------- */
+{ let stop = () => {};
+  const casa = (x, y, w, h, c) => `<path fill="${c}" d="M${x} ${y}h${w}v${h}h-${w}z"/><path fill="#fff" d="m${x - 8} ${y + 4} ${w/2 + 8}-34 ${w/2 + 8} 34z"/><path fill="#f5c23e" d="M${x + w*.18} ${y + 16}h${w*.24}v18h-${w*.24}zM${x + w*.58} ${y + 16}h${w*.24}v18h-${w*.24}z"/>`, ab = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="#2f7d5b" d="M0-150 32-96H18l30 46H28l34 50H-62l34-50h-20l30-46h-14z"/><path fill="#fff" d="M0-150 17-121c-6 7-11-2-17 5-6-7-11 2-17-5z"/></g>`, terra = '<path fill="#fff" d="M0 250c70-24 130-8 190 0s90-8 130-14v90H0z"/>';
+  const SC = [
+    `<path fill="#1c3454" d="M0 0h320v320H0z"/><circle cx="262" cy="46" r="22" fill="#fff3d6"/>${casa(14, 196, 70, 70, '#c3272f')}${casa(232, 188, 74, 76, '#d99e1c')}${ab(120, 262, .5)}${ab(206, 264, .62)}${terra}`,
+    `<path fill="#f3ab94" d="M0 0h320v320H0z"/>${ab(40, 262, .8)}${ab(286, 262, .95)}${terra}<circle cx="160" cy="262" r="36" fill="#fff" stroke="#d5e3e8" stroke-width="3"/><circle cx="160" cy="216" r="25" fill="#fff" stroke="#d5e3e8" stroke-width="3"/><path fill="#6a0d2e" d="M136 194h48v7h-48zM145 170h30v26h-30z"/><path fill="#e0701b" d="m160 216 24 5-24 5z"/><path fill="#d8342b" d="M138 232h44v9h-44zM172 238h10v24h-10z"/><circle cx="152" cy="210" r="3"/><circle cx="168" cy="210" r="3"/>`,
+    `<path fill="#6a3f66" d="M0 0h320v320H0z"/><path fill="#8d5b87" d="m0 200 70-90 60 70 80-110 110 130v60H0z"/><path fill="#fff" d="m70 110 24 28-14-4-10 10-12-10-12 4zM210 70l32 38-18-6-12 12-12-12-16 6z"/>${terra}<path d="M62 270h190c18 0 22-12 14-20M86 270v-14M226 270v-14" stroke="#8a4f1d" stroke-width="8" fill="none" stroke-linecap="round"/><path fill="#c3272f" d="M74 224h166v30H74z"/><path fill="#f5c23e" d="M96 196h36v28H96zM184 188h40v36h-40z"/><path fill="#2f7d5b" d="M134 204h46v20h-46z"/>`,
+    `<path fill="#bfe0e6" d="M0 0h320v320H0z"/>${ab(160, 270, 1.35)}${[[140, 160, '#d8342b'], [178, 172, '#f5c23e'], [128, 214, '#f5c23e'], [166, 218, '#d8342b'], [200, 238, '#fff3d6'], [112, 252, '#d8342b'], [160, 256, '#f5c23e']].map(([a, b, c]) => `<circle cx="${a}" cy="${b}" r="8" fill="${c}"/>`).join('')}${terra}<path fill="#c3272f" d="M36 236h46v40H36zM238 230h52v46h-52z"/><path fill="#f5c23e" d="M55 236h8v40h-8zM260 230h9v46h-9z"/>`];
+  GIOCHI.push({id: 'vetro', nome: 'Il vetro ghiacciato', monta(el, api){
+    el.style.background = '#8a4f1d'; el.style.color = '#fff3d6';
+    el.innerHTML = `<style>.vt{position:relative;width:min(100%,440px,58svh);aspect-ratio:1/1.06;margin:12px auto 0;border:14px solid #fff3d6;border-bottom-width:22px;border-radius:6px;background:#1c3454;touch-action:none;cursor:pointer}.vt>svg{position:absolute;inset:0;width:100%;height:100%}.vt canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.2s}.vt.via canvas{opacity:0;pointer-events:none}.crt{position:absolute;left:9%;right:9%;top:9%;background:#fff3d6;color:#6a0d2e;border-radius:6px;padding:16px 12px 12px;font:400 clamp(19px,min(5.6vw,3.6svh),27px)/1.18 Limelight,serif;transform:rotate(-2deg);text-wrap:balance}.crt small{display:block;font:400 17px/1 "Josefin Sans",sans-serif;margin-bottom:8px}</style>
+    <h2>Cosa c’è là fuori?</h2><p class="say" aria-live="polite">Gratta via il ghiaccio col dito</p><div class="vt" tabindex="0" role="button" aria-label="Gratta il ghiaccio dal vetro"></div><div class="piede"></div>`;
+    const vt = el.querySelector('.vt'), say = el.querySelector('.say'), piede = el.querySelector('.piede'); let on = true, raf = 0; stop = () => { on = false; cancelAnimationFrame(raf); };
+    let cv, x, W, H, g, tolto, fatto, pr = null, mv = 0, tocchi = 0, lastS = 0, gocce = [], premio = '';
+    const nuovo = () => { premio = una('premi', FRASI.premi); fatto = false; tolto = 0; tocchi = 0; gocce = []; piede.innerHTML = ''; say.textContent = 'Gratta via il ghiaccio col dito'; vt.classList.remove('via');
+      vt.innerHTML = `<svg viewBox="0 0 320 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SC[rnd(SC.length)]}</svg><div class="crt"><small>Hai vinto</small>${premio}</div><canvas aria-hidden="true"></canvas>`; cv = vt.querySelector('canvas'); x = cv.getContext('2d'); W = vt.clientWidth; H = vt.clientHeight; const d = Math.min(devicePixelRatio || 1, 2); cv.width = W*d; cv.height = H*d; x.setTransform(d, 0, 0, d, 0, 0); g = new Uint8Array(20*21);
+      const b = x.createLinearGradient(0, 0, W*.6, H); b.addColorStop(0, '#dcf0f5'); b.addColorStop(.5, '#c3e0ea'); b.addColorStop(1, '#e8f6f9'); x.fillStyle = b; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 26; i++){ const X = Math.random()*W, Y = Math.random()*H, r = 30 + Math.random()*70, q = x.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, i % 2 ? 'rgba(255,255,255,.35)' : 'rgba(150,196,214,.28)'); q.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = q; x.fillRect(X - r, Y - r, r*2, r*2); }
+      /* cristalli a felce che partono dai bordi */
+      const felce = (X, Y, a, l, n) => { if (l < 5 || n > 4) return; let px = X, py = Y; const s = 7; x.lineWidth = Math.max(.7, 2.4 - n*.6); for (let i = 0; i < s; i++){ const nx = px + Math.cos(a)*l/s, ny = py + Math.sin(a)*l/s; x.beginPath(); x.moveTo(px, py); x.lineTo(nx, ny); x.stroke(); px = nx; py = ny; a += (Math.random() - .5)*.14; const q = l*(.42 - i*.045); if (n < 3){ felce(px, py, a + 1.02, q, n + 1); felce(px, py, a - 1.02, q, n + 1); } } };
+      x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineCap = 'round'; for (const [X, Y, a, l] of [[0, 0, .75, .62], [W, 0, 2.4, .55], [0, H, -.8, .6], [W, H, -2.35, .66], [W*.45, 0, 1.6, .36], [0, H*.52, .1, .34], [W, H*.5, 3.1, .36], [W*.55, H, -1.55, .34]]) felce(X, Y, a, W*l, 0);
+      for (let i = 0; i < 240; i++){ x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(Math.random()*W, Math.random()*H, 1.6, 1.6); } };
+    /* il polpastrello: al centro pulisce, ai lati lascia l'alone e un po' di ghiaccio ammucchiato */
+    const dito = (X, Y, r) => { x.globalCompositeOperation = 'destination-out'; const q = x.createRadialGradient(X, Y, r*.35, X, Y, r); q.addColorStop(0, 'rgba(0,0,0,.95)'); q.addColorStop(.7, 'rgba(0,0,0,.55)'); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.beginPath(); x.arc(X, Y, r, 0, 6.3); x.fill(); x.globalCompositeOperation = 'source-over'; const z = W/20; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++){ const i = Math.floor((X + a*r*.55)/z), j = Math.floor((Y + b*r*.55)/z), k = j*20 + i; if (i >= 0 && i < 20 && j >= 0 && k < g.length && !g[k]){ g[k] = 1; tolto++; } } };
+    const via = (X, Y) => { const d = Math.hypot(X - pr[0], Y - pr[1]), n = Math.ceil(d/6), r = W*.085; for (let i = 1; i <= n; i++) dito(pr[0] + (X - pr[0])*i/n, pr[1] + (Y - pr[1])*i/n, r); x.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 3; i++){ const s = Math.random() < .5 ? -1 : 1, a = Math.atan2(Y - pr[1], X - pr[0]) + s*1.57; x.beginPath(); x.arc(X + Math.cos(a)*r*(.95 + Math.random()*.2), Y + Math.sin(a)*r*(.95 + Math.random()*.2), Math.random()*2.4 + .8, 0, 6.3); x.fill(); } if (Math.random() < d/420) goccia(X, Y + r*.6); };
+    const goccia = (X, Y) => { gocce.push({x: X, y: Y, v: .4 + Math.random()*.8, f: Y + 40 + Math.random()*H*.5}); if (Math.random() < .4) play('drop' + any(3), .16, 1.5); if (!raf) raf = requestAnimationFrame(cola); };
+    const cola = () => { raf = 0; if (!on || fatto) return; for (const p of gocce){ p.v = Math.min(3, p.v + .03); p.y += p.v; dito(p.x + Math.sin(p.y*.09)*1.2, p.y, 4.5); } gocce = gocce.filter(p => p.y < Math.min(H, p.f)); if (gocce.length) raf = requestAnimationFrame(cola); };
+    /* un tocco lascia l'impronta */
+    const impronta = (X, Y) => { x.globalCompositeOperation = 'destination-out'; x.lineWidth = 2.2; x.strokeStyle = 'rgba(0,0,0,.9)'; const r = W*.07; for (let i = 1; i < 6; i++){ x.beginPath(); x.ellipse(X, Y + i, r*i/6, r*1.35*i/6, .2, i % 2 ? .5 : 0, i % 2 ? 5.6 : 6.3); x.stroke(); } x.globalCompositeOperation = 'source-over'; };
+    const controlla = async () => { if (fatto || tolto < g.length*.56) return; fatto = true; pr = null; vt.classList.add('via'); say.textContent = 'Eccolo.'; play('drop1', .5); play('drop2', .35, 1.2, .3); buzz(20); if (ac) [587.33, 739.99, 880].forEach((f, i) => tine(f, .25 + i*.1, .17)); await sleep(1000); if (!on) return;
+      if (await scelta(piede, 'Lo tengo', 'Un altro vetro')){ if (on) api.fine({small: 'Dietro il vetro c’era', titolo: premio, testo: '', wa: 'Dietro il vetro ghiacciato ho vinto: ' + min(premio)}); } else if (on) nuovo(); };
+    const striscia = () => { const y = H*(.12 + .19*(tocchi++ % 5)); pr = [0, y]; for (let i = 1; i <= 16; i++){ const X = W*i/16, Y = y + Math.sin(i*1.4)*H*.05; via(X, Y); pr = [X, Y]; } pr = null; play('tear1', .35, 1.7); controlla(); };
+    vt.addEventListener('touchstart', e => e.preventDefault(), {passive: false}); vt.addEventListener('pointerdown', e => { A(); if (fatto) return; const r = cv.getBoundingClientRect(); pr = [e.clientX - r.left, e.clientY - r.top]; mv = 0; vt.setPointerCapture(e.pointerId); });
+    vt.addEventListener('pointermove', e => { if (!pr || fatto) return; const r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top, d = Math.hypot(X - pr[0], Y - pr[1]); if (d < 4) return; mv += d; via(X, Y); pr = [X, Y]; if (e.timeStamp - lastS > 150){ lastS = e.timeStamp; snowy(Math.min(.8, .3 + d/70), 1.9); play('creak' + any(5), .16, 2); buzz(4); } controlla(); });
+    const su = () => { if (!pr) return; if (mv < 6 && !fatto){ impronta(...pr); play('snow0', .35, 2); if (++tocchi >= 3){ striscia(); } else say.textContent = 'Il dito va trascinato'; } pr = null; }; vt.addEventListener('pointerup', su); vt.addEventListener('pointercancel', () => pr = null);
+    vt.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !fatto){ e.preventDefault(); A(); striscia(); } }); nuovo(); }, smonta(){ stop(); }}); }
+
+/* ---------- 5. la tombola ---------- */
+/* punteggio: numeri usciti sulla stessa riga, come nella tombola vera */
+const file_ = c => c;
+const cartella = () => { const n = mix(FRASI.smorfie.map((_, i) => i)).slice(0, 15).sort((a, b) => a - b); return [0, 1, 2].map(r => n.filter((_, i) => i % 3 === r)); };
+const vincita = (c, usciti) => Math.max(...file_(c).map(r => r.filter(i => usciti.includes(i)).length));
+const NOMI = ['Niente', 'Niente', 'Ambo', 'Terno', 'Quaterna', 'Cinquina'];
+const PESCATE = 15;   /* con 15 numeri: almeno ambo circa 93 volte su 100, terno 39, quaterna 9, cinquina 1 */
+{ let vivo = 0;
+  GIOCHI.push({id: 'tombola', nome: 'La tombola', monta(el, api){
+    const io = ++vivo, ok = () => io === vivo; el.style.background = '#f5c23e';
+    el.innerHTML = `<style>.ctl{width:min(100%,460px);background:#fff3d6;border-radius:10px;padding:9px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}.ctl span{position:relative;display:grid;place-items:center;height:clamp(36px,6.8svh,54px);background:#bfe0e6;border-radius:5px;font:400 24px/1 Limelight,serif;color:#6a0d2e}.ctl span::after{content:"";position:absolute;width:30px;height:20px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:#8a4f1d;box-shadow:inset 0 5px 0 #b8702c;opacity:0;transform:translateY(-40px) rotate(-40deg);transition:.35s cubic-bezier(.4,0,.8,1.2)}.ctl span.on::after{opacity:.93;transform:rotate(var(--g))}.ctl.vi .ri{background:#f3ab94}
+    .usc{height:clamp(104px,20svh,150px);display:grid;place-content:center;justify-items:center;gap:8px;max-width:440px}.usc b{display:grid;place-items:center;width:clamp(56px,10.5svh,78px);aspect-ratio:1;border-radius:50%;background:#c98a4b;box-shadow:inset 0 0 0 5px #e6b277;color:#4a1230;font:400 clamp(28px,5.4svh,40px)/1 Limelight,serif}.usc.nu b{animation:esce .45s cubic-bezier(.3,1.5,.5,1)}@keyframes esce{from{transform:translateY(90px) scale(.3) rotate(-120deg)}}.usc .grida{position:absolute;left:50%;top:50%;font:400 clamp(44px,14vw,72px)/1 Limelight,serif;color:#fff3d6;background:#c3272f;padding:.18em .4em;border-radius:12px;animation:gr .35s cubic-bezier(.3,1.7,.5,1) both}@keyframes gr{from{transform:translate(-50%,-50%) rotate(-5deg) scale(.2)}to{transform:translate(-50%,-50%) rotate(-5deg)}}.usc{position:relative;width:100%}.usc p{font-size:clamp(20px,5.6vw,25px);line-height:1.2}
+    .sac{border:0;background:none;padding:0;width:clamp(104px,20svh,170px)}.sac svg{display:block;width:100%;overflow:visible}.sac.sh{animation:sh .45s}@keyframes sh{20%,60%{transform:rotate(-7deg)}40%,80%{transform:rotate(7deg)}}.fil{display:flex;gap:5px;justify-content:center;margin-top:7px}.fil i{width:10px;height:10px;border-radius:50%;background:#6a0d2e;opacity:.22}.fil i.on{opacity:1}</style>
+    <h2>La tombola</h2><div class="ctl" aria-label="La tua cartella"></div><div class="usc" aria-live="polite"></div><div class="piede"></div>`;
+    const ctl = el.querySelector('.ctl'), usc = el.querySelector('.usc'), piede = el.querySelector('.piede');
+    const partita = () => { const c = cartella(), us = []; let ferma = false, fatto = 1; ctl.classList.remove('vi'); ctl.innerHTML = c.map(r => r.map(i => `<span data-i="${i}" style="--g:${rnd(50) - 25}deg">${FRASI.smorfie[i][0]}</span>`).join('')).join(''); usc.classList.remove('nu'); usc.innerHTML = '<p>Hai quindici numeri da pescare. Due sulla stessa riga fanno ambo, tre terno e così via.</p>';
+      piede.innerHTML = `<button class="sac" aria-label="Pesca un numero dal sacchetto"><svg viewBox="0 0 160 140"><path fill="#c3272f" d="M44 34C10 62-4 134 24 138h112c28-4 14-76-20-104z"/><path fill="#a81f22" d="M36 24c20 10 68 10 88 0l-6 18H42z"/><path fill="#d8342b" d="M36 24c-8-20 20-14 24-20 8 8 14-4 20 0 6-4 12 8 20 0 4 6 32 0 24 20-20 10-68 10-88 0z"/><path d="M40 40c24 8 56 8 80 0" stroke="#f5c23e" stroke-width="7" fill="none" stroke-linecap="round"/><text x="80" y="104" text-anchor="middle" font-family="Limelight" font-size="28" fill="#fff3d6">Pesca</text></svg></button><div class="fil">${'<i></i>'.repeat(PESCATE)}</div>`;
+      const sac = piede.querySelector('.sac'), num = pesca('smorfie', PESCATE, FRASI.smorfie.length);
+      sac.onclick = async () => { if (ferma || us.length >= PESCATE) return; ferma = true; A(); sac.classList.add('sh'); for (let i = 0; i < 7; i++) knock(.16 + Math.random()*.12, 2 + Math.random()*.7, i*.04 + Math.random()*.02); await sleep(330); if (!ok()) return; sac.classList.remove('sh'); const i = num[us.length], [n, v] = FRASI.smorfie[i]; us.push(i); usc.classList.remove('nu'); void usc.offsetWidth; usc.innerHTML = `<b>${n}</b><p>${v[0].toUpperCase() + v.slice(1)}</p>`; usc.classList.add('nu'); knock(.6, 1.5); buzz(12); piede.querySelectorAll('.fil i')[us.length - 1].classList.add('on');
+        const s = ctl.querySelector(`[data-i="${i}"]`); if (s){ await sleep(260); if (!ok()) return; s.classList.add('on'); knock(.45, 2.3, .25);
+          /* ambo, terno... si annunciano appena capitano */
+          const ora = vincita(c, us); if (ora > fatto){ fatto = ora; await sleep(420); if (!ok()) return; const fila = file_(c).find(r => r.filter(k => us.includes(k)).length === ora); ctl.querySelectorAll('.ri').forEach(x => x.classList.remove('ri')); ctl.classList.add('vi'); fila.forEach(k => ctl.querySelector(`[data-i="${k}"]`).classList.add('ri')); usc.insertAdjacentHTML('beforeend', `<p class="grida">${NOMI[ora]}!</p>`); if (ac) [523.25, 659.25, 783.99, 1046.5, 1318.5].slice(0, ora).forEach((f, k) => tine(f, k*.09, .2)); await sleep(850); if (!ok()) return; usc.querySelector('.grida')?.remove(); } } await sleep(200); if (!ok()) return; ferma = false;
+        if (us.length === PESCATE){ ferma = true; await sleep(1100); if (!ok()) return; const w = vincita(c, us), riga = file_(c).find(r => r.filter(k => us.includes(k)).length === w), top = w > 1 ? riga.filter(k => us.includes(k)) : [us[rnd(5)]]; if (w > 1){ ctl.querySelectorAll('.ri').forEach(x => x.classList.remove('ri')); ctl.classList.add('vi'); riga.forEach(k => ctl.querySelector(`[data-i="${k}"]`).classList.add('ri')); if (ac) [523.25, 659.25, 783.99, 1046.5].slice(0, w + 1).forEach((f, k) => tine(f, k*.1, .2)); } else nope();
+          usc.classList.remove('nu'); usc.innerHTML = `<h2>${w > 1 ? NOMI[w] + '!' : 'Niente'}</h2><p>${w > 4 ? 'Tutta la riga. Non succede quasi mai.' : w > 3 ? 'Ne mancava uno solo!' : w > 2 ? 'Tre sulla stessa riga. Mica male.' : w > 1 ? 'Due sulla stessa riga. Vale.' : 'Capita nelle migliori tombole.'}</p>`;
+          const voci = top.slice(0, 3).map(k => FRASI.smorfie[k][0] + ', ' + FRASI.smorfie[k][1]); if (await scelta(piede, 'Va bene così', 'Un’altra cartella')){ if (ok()) api.fine({small: 'Alla tombola', titolo: w > 1 ? NOMI[w] : 'Niente, ma con stile', testo: voci.map(q => q + '.').join('<br>'), wa: w > 1 ? `Alla tombola ho fatto ${NOMI[w].toLowerCase()} con: ${voci.join('; ')}.` : `Alla tombola niente. Però mi è uscito il ${voci[0]}.`}); } else if (ok()) partita(); } }; };
+    partita(); }, smonta(){ vivo++; }}); }
+
+/* ---------- scelta, risultato, biglietto ----------
+   ogni gioco: {id, nome, monta(elemento, api), smonta()}; api.esito(...) chiede se tenerlo, api.fine(risultato) porta al biglietto */
+const FIG = {pacchi: `<svg viewBox="0 0 120 100">${[[4, 40, '#c3272f'], [68, 40, '#c3272f'], [32, 14, '#d8342b']].map(([x, y, c]) => `<path fill="${c}" d="M${x} ${y + 14}h48v42H${x}z"/><path fill="${c}" d="M${x - 3} ${y + 4}h54v12H${x - 3}z"/><path fill="#f5c23e" d="M${x + 19} ${y + 4}h10v52H${x + 19}zM${x + 24} ${y + 4}c-14 0-20-12-10-12 7 0 10 12 10 12s3-12 10-12c10 0 4 12-10 12z"/>`).join('')}</svg>`,
+  palla: '<svg viewBox="0 0 100 110"><circle cx="50" cy="46" r="44" fill="#14402f"/><path fill="#2f7d5b" d="m50 18 14 22h-7l13 20H30l13-20h-7z"/><path fill="#fff" d="M9 62c24-8 58-8 82 0-8 34-74 34-82 0z"/><g fill="#fff"><circle cx="26" cy="34" r="3"/><circle cx="76" cy="30" r="3"/><circle cx="70" cy="50" r="2.5"/><circle cx="22" cy="52" r="2.5"/><circle cx="40" cy="16" r="2.5"/></g><path fill="#8a4f1d" d="M22 86h56l8 24H14z"/></svg>',
+  vetro: '<svg viewBox="0 0 100 110"><path fill="#b8702c" d="M4 2h92v98H4z"/><path fill="#dcf0f5" d="M12 10h76v82H12z"/><path fill="#1c3454" d="M24 30c20-14 44-10 54 2s-4 18-20 18 20 8 18 18-34 14-46 6 2-16 12-18-28-14-18-26z"/><circle cx="60" cy="34" r="6" fill="#f5c23e"/><path d="M12 10l16 16M12 22l10 0M24 10v10M88 92 72 76M88 80H78M76 92V82" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path fill="#6a3410" d="M0 100h100v9H0z"/></svg>',
+  addobbo: addo('stella'), tombola: '<svg viewBox="0 0 120 100"><path fill="#bfe0e6" d="M4 30h84v66H4z"/><path d="M4 52h84M4 74h84M32 30v66M60 30v66" stroke="#fff" stroke-width="4"/><g font-family="Limelight" font-size="18" fill="#6a0d2e" text-anchor="middle"><text x="18" y="48">7</text><text x="46" y="70">27</text><text x="74" y="92">90</text></g><circle cx="90" cy="28" r="26" fill="#c98a4b"/><circle cx="90" cy="28" r="20" fill="#e6b277"/><text x="90" y="37" font-family="Limelight" font-size="25" fill="#4a1230" text-anchor="middle">48</text></svg>'};
+FIG.panettoni = PILA;
+let ora = null, suonata = false; const fatti = new Set();
+$('lista').innerHTML = GIOCHI.map((g, i) => `<button data-i="${i}">${FIG[g.id]}<span>${g.nome}</span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 5 5 9-11"/></svg></span></button>`).join('');
+const vedi = id => { zitto(); for (const k of ['menu', 'campo', 'fine']) $(k).hidden = k !== id; $('torna').hidden = id !== 'campo'; $('snow').style.opacity = id === 'menu' ? .8 : .45; $('esito').classList.remove('on'); };
+const api = {
+  esito: o => new Promise(r => { const e = $('esito'), q = s => e.querySelector(s); q('.ds').innerHTML = o.svg || ''; q('.ds').className = 'ds' + (o.dondola ? ' don' : ''); q('small').textContent = o.small; q('h2').textContent = o.titolo; q('.box p').textContent = o.testo; const [a, b] = [q('.go'), q('.txt')]; a.textContent = o.si; b.textContent = o.no; const f = v => () => { A(); tap(); e.classList.remove('on'); r(v); }; a.onclick = f(true); b.onclick = f(false); e.classList.add('on'); a.focus({preventScroll: true}); }),
+  fine(o){ const po = postilla(ora.id); fatti.add(ora.id); document.querySelector(`#lista [data-i="${GIOCHI.indexOf(ora)}"]`).classList.add('fatto'); $('msay').textContent = fatti.size === GIOCHI.length ? 'Fatti tutti e sei. Rispetto.' : fatti.size === 1 ? 'Ne hai fatto uno. Un altro?' : `Ne hai fatti ${['', '', 'due', 'tre', 'quattro', 'cinque'][fatti.size]}. Un altro?`; const c = $('card'), q = s => c.querySelector(s); q('.ds').innerHTML = o.svg || ''; q('.ds').hidden = !o.svg; q('small').textContent = o.small; q('b').textContent = o.titolo; q('.t').innerHTML = (o.testo || '') + (po ? `<span class="po">${po}</span>` : ''); $('firma').textContent = FIRMA; $('wa').href = 'https://wa.me/?text=' + encodeURIComponent((o.wa + (po ? ' ' + po : '')).replace(/[“”]/g, '"').replace(/’/g, "'") + ' ' + (o.coda || 'A voi cosa è uscito?') + (location.hostname.endsWith('github.io') ? ' ' + location.origin + location.pathname : '')); ora.smonta(); $('campo').innerHTML = ''; vedi('fine'); disegnaPaese(); snowy(.4, 1.1); li2.forEach(g => g.classList.add('on')); if (!suonata){ suonata = true; song(); } else if (ac) [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tine(f, .15 + i*.2, .18)); }};
+const apri = g => { ora?.smonta(); ora = g; const c = $('campo'); c.innerHTML = ''; c.removeAttribute('style'); vedi('campo'); g.monta(c, api); $('torna').style.color = c.style.color || '#6a0d2e'; };
+$('lista').onclick = e => { const b = e.target.closest('button'); if (b){ A(); knock(.5, 1.2); apri(GIOCHI[+b.dataset.i]); } };
+$('rifai').onclick = () => { tap(); apri(ora); }; $('altro').onclick = () => { tap(); vedi('menu'); }; $('torna').onclick = () => { A(); tap(); ora.smonta(); $('campo').innerHTML = ''; vedi('menu'); }; $('wa').addEventListener('click', () => tap());
+$('start').onclick = async () => { A(); tap(); $('vol').classList.add('gone'); await sleep(750); $('vol').remove(); };
+$('v1').onclick = () => { tap(); $('pacco').classList.add('andato'); setTimeout(() => $('pacco').remove(), reduce ? 0 : 800); };
+/* il paese si ridisegna sullo spazio che il biglietto lascia libero */
+function disegnaPaese(){ const sv = $('paese'); sv.style.visibility = 'visible'; const hh = sv.clientHeight; if (hh < 46){ sv.innerHTML = ''; $('psay').textContent = ''; return; } $('psay').textContent = 'È buio in paese: accendi le finestre.'; const H = [[28, 96, 92, '#fff3d6'], [122, 78, 76, '#f5c23e'], [200, 118, 96, '#bfe0e6'], [300, 92, 84, '#fff3d6'], [386, 128, 82, '#f5c23e'], [470, 88, 100, '#bfe0e6']]; let q = '<path fill="#96161f" d="M0 150C120 90 220 130 320 100s200-10 280 20v110H0z"/>';
+  const B = Math.max(600, 230*sv.clientWidth/hh), R = Math.ceil(B/600); $('paese').setAttribute('viewBox', `0 0 ${B} 230`); q = `<path fill="#96161f" d="M0 150C${B*.2} 90 ${B*.37} 130 ${B*.53} 100s${B*.33}-10 ${B*.47} 20v110H0z"/>`;
+  for (const [X, h, w, f] of Array.from({length: R}, (_, i) => H.map(([a, ...z]) => [a + i*600, ...z])).flat()){ const y = 204 - h; q += `<path fill="${f}" d="M${X} ${y}h${w}v${h + 10}h-${w}z"/><path fill="#fff" d="M${X - 8} ${y + 4}l${w/2 + 8}-42 ${w/2 + 8} 42c-9 9-15-2-24 4-10 7-16-4-27 2-10 5-17-5-28 0-9 4-18-4-${w - 63}-6z"/>`;
+    for (let r = 0; r < (h > 110 ? 2 : 1); r++) for (let k = 0; k < 2; k++) q += `<g class="fin" role="button" tabindex="0" aria-label="Finestra"><rect x="${X + w*(.14 + k*.44) - 6}" y="${y + 14 + r*46}" width="${w*.28 + 12}" height="44" fill="transparent"/><rect x="${X + w*(.14 + k*.44)}" y="${y + 20 + r*46}" width="${w*.28}" height="30" rx="3"/><path d="M${X + w*(.28 + k*.44)} ${y + 20 + r*46}v30M${X + w*(.14 + k*.44)} ${y + 35 + r*46}h${w*.28}" stroke="${f}" stroke-width="3"/></g>`; }
+  $('paese').innerHTML = q + `<path fill="#fff" d="M0 204c${B*.13}-14 ${B*.25} 8 ${B*.4} 0s${B*.35}-14 ${B*.6} 2v24H0z"/>`; const fs = [...document.querySelectorAll('.fin')];
+  fs.forEach((f, i) => { const on = () => { A(); f.classList.toggle('on'); click(.9, f.classList.contains('on') ? 1 : .85); if (fs.every(z => z.classList.contains('on'))) $('psay').textContent = 'Ecco, così si vede tutto il paese.'; }; f.onclick = on; f.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); on(); } }; }); }
+
+
+window.__dis = disegnaPaese; window.__prova = {FRASI, postilla, GIOCHI};
+}
+</script>
+</body>
+</html>
